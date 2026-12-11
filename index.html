@@ -1,0 +1,1426 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GJ Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Jura:wght@600;700&family=Lalezar&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #fff5e0;
+    --ink: #180057;
+    --periwinkle: #4f5789;
+    --black: #14171a;
+    --border: #d6d6d6;
+    --gutter: clamp(16px, 4vw, 56px);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--black);
+    font-family: "Inter", system-ui, sans-serif;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  .display {
+    font-family: "Jura", sans-serif;
+    font-weight: 600;
+    font-size: clamp(44px, 6.2vw, 85px);
+    line-height: 1.15;
+    margin: 0;
+    text-align: center;
+  }
+  .h2 {
+    font-family: "Jura", sans-serif;
+    font-weight: 700;
+    font-size: clamp(24px, 3vw, 32px);
+    margin: 0 0 16px;
+  }
+
+  /* ---------- Header ---------- */
+  .banner {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1440 / 197;
+    background: var(--cream);
+    overflow: hidden;
+  }
+  .banner img { position: absolute; max-width: none; }
+  .banner a.home-link { position: absolute; left: calc(639 / 1440 * 100%); top: calc(16 / 197 * 100%); width: calc(147 / 1440 * 100%); height: calc(169 / 197 * 100%); z-index: 2; border-radius: 50%; }
+  .banner a.home-link:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+  .nav {
+    position: sticky; top: 0; z-index: 20;
+    background: var(--ink);
+    height: 80px;
+    display: flex; justify-content: center; align-items: stretch;
+  }
+  .nav > ul { list-style: none; margin: 0; padding: 0; display: flex; }
+  .nav > ul > li { position: relative; display: flex; }
+  .nav > ul > li > a, .nav > ul > li > button {
+    width: clamp(96px, 13.3vw, 191px);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--cream); text-decoration: none;
+    font: 600 16px/1.4 "Inter", sans-serif;
+    background: none; border: 0; cursor: pointer;
+  }
+  .nav > ul > li > a:hover, .nav > ul > li > button:hover,
+  .nav > ul > li > a[aria-current="page"] { text-decoration: underline; text-underline-offset: 6px; }
+  .dropdown {
+    display: none;
+    position: absolute; top: 100%; left: 50%; transform: translateX(-50%);
+    width: 160px; margin: 0; padding: 4px 16px 8px;
+    list-style: none;
+    background: var(--cream);
+    box-shadow: 0 6px 16px rgba(24, 0, 87, .18);
+  }
+  .dropdown a, .dropdown span {
+    display: block;
+    font: 300 16px/35px "Inter", sans-serif;
+    color: var(--ink); text-decoration: none;
+  }
+  .dropdown a:hover { text-decoration: underline; }
+  .dropdown span { opacity: .45; cursor: default; }
+  .has-dropdown:hover .dropdown,
+  .has-dropdown:focus-within .dropdown,
+  .has-dropdown.open .dropdown { display: block; }
+
+  /* ---------- Pages ---------- */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  .title-band { padding: clamp(40px, 5vw, 54px) var(--gutter); }
+  .title-band .sub {
+    font: 700 clamp(20px, 2.4vw, 32px)/1.3 "Jura", sans-serif;
+    color: var(--periwinkle);
+    text-align: center; margin: 12px 0 0;
+  }
+  .ink-band { background: var(--ink); color: var(--cream); }
+
+  /* Home */
+  .hero {
+    position: relative; background: #fff;
+    height: clamp(260px, 28.4vw, 409px);
+    overflow: hidden;
+  }
+  .hero .slide {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; transition: opacity .8s ease;
+  }
+  .hero .slide.on { opacity: 1; }
+  .hero .slide img { max-height: 88%; width: auto; object-fit: contain; }
+  .hero-dots { position: absolute; bottom: 14px; left: 0; right: 0; display: flex; justify-content: center; gap: 8px; }
+  .hero-dots button { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--ink); background: transparent; padding: 0; cursor: pointer; }
+  .hero-dots button[aria-current="true"] { background: var(--ink); }
+  .home-title { padding: 28px var(--gutter) 24px; }
+  .card-row {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 18px; padding: 36px clamp(16px, 2.85vw, 41px) 35px;
+  }
+  .tile {
+    background: #fff; aspect-ratio: 442 / 338;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    position: relative; overflow: hidden;
+    text-decoration: none; color: var(--ink);
+  }
+  .tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+  .tile:hover img { transform: scale(1.03); }
+  .tile .label {
+    position: relative; z-index: 1;
+    background: var(--cream); color: var(--ink);
+    font: 700 18px/1.2 "Jura", sans-serif;
+    padding: 12px 16px;
+  }
+  .tile.type-tile { align-items: center; justify-content: center; }
+  .tile.type-tile .glyphs { font: 600 clamp(48px, 7vw, 110px)/1 "Jura", sans-serif; color: var(--ink); margin-bottom: 40px; }
+  .tile.type-tile .label { position: absolute; left: 0; right: 0; bottom: 0; }
+
+  /* Grid (Design & Branding) */
+  .grid-wrap { padding: 36px clamp(16px, 2.6vw, 38px) 60px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .grid a {
+    background: #fff; aspect-ratio: 442 / 338;
+    display: flex; align-items: center; justify-content: center;
+    color: #9a9a9a; text-decoration: none; font-size: 14px;
+    transition: outline-color .2s;
+    outline: 3px solid transparent; outline-offset: -3px;
+  }
+  .grid a:hover, .grid a:focus-visible { outline-color: var(--periwinkle); }
+
+  /* Detail carousel */
+  .carousel {
+    display: flex; gap: 29px; overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 63px calc((100% - min(62.6vw, 902px)) / 2) 0;
+    scrollbar-width: none;
+  }
+  .carousel::-webkit-scrollbar { display: none; }
+  .carousel .slide {
+    flex: 0 0 min(62.6vw, 902px);
+    aspect-ratio: 902 / 690;
+    background: #fff; scroll-snap-align: center;
+    display: flex; align-items: center; justify-content: center;
+    color: #9a9a9a; font-size: 14px;
+  }
+  .detail-copy { max-width: 835px; margin: 0 auto; padding: 48px var(--gutter) 80px; text-align: center; }
+  .detail-copy h2 { font: 700 32px/1.2 "Jura", sans-serif; margin: 0 0 18px; }
+  .detail-copy p { line-height: 40px; text-align: left; margin: 0; text-shadow: 0 4px 4px rgba(0,0,0,.25); }
+  .carousel-ctrls { display: flex; justify-content: center; gap: 12px; padding-top: 20px; }
+  .carousel-ctrls button, .back-link {
+    background: transparent; color: var(--cream);
+    border: 1.5px solid var(--cream); padding: 8px 16px;
+    font: 600 14px "Inter", sans-serif; cursor: pointer; text-decoration: none;
+  }
+  .back-row { padding: 24px var(--gutter) 0; }
+
+  /* About */
+  .about-body {
+    display: grid; grid-template-columns: minmax(0, 428px) minmax(0, 835px);
+    gap: clamp(24px, 4.3vw, 62px);
+    padding: 78px var(--gutter) 75px clamp(16px, 4.2vw, 61px);
+    align-items: start;
+  }
+  .about-photo { aspect-ratio: 423 / 499; overflow: hidden; position: relative; box-shadow: 0 4px 4px rgba(0,0,0,.25); }
+  @media (min-width: 1300px) { .about-photo { align-self: center; } } /* full-size windows: photo centered against the text; narrower windows: photo lines up with the top of the text */
+  .about-photo img { position: absolute; left: -6.79%; top: -38.16%; width: 114.92%; height: 146.27%; max-width: none; } /* matches Figma "about me" crop (DSCF5102 1) */
+  .about-body p { line-height: 40px; margin: 0 0 40px; text-shadow: 0 4px 4px rgba(0,0,0,.25); }
+  .about-body p:last-child { margin-bottom: 0; }
+  .about-body mark { background: var(--periwinkle); color: var(--cream); padding: 2px 4px; -webkit-box-decoration-break: clone; box-decoration-break: clone; text-shadow: none; }
+
+  /* Contact */
+  .contact-form { max-width: 852px; margin: 0 auto; padding: 56px var(--gutter) 110px; }
+  .contact-form fieldset { border: 0; padding: 0; margin: 0; }
+  .contact-form legend, .contact-form label { color: var(--cream); line-height: 40px; text-shadow: 0 4px 4px rgba(0,0,0,.25); }
+  .contact-form legend, .contact-form .lbl-strong { font-weight: 700; }
+  .req { color: var(--periwinkle); }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .field { display: flex; flex-direction: column; margin-bottom: 33px; }
+  .field input, .field textarea {
+    background: transparent; color: var(--cream);
+    border: 2px solid var(--cream); border-radius: 0;
+    height: 74px; padding: 0 16px;
+    font: 400 16px "Inter", sans-serif;
+  }
+  .field textarea { height: 156px; padding: 14px 16px; resize: vertical; }
+  .field input:focus, .field textarea:focus { outline: 3px solid var(--periwinkle); outline-offset: 2px; }
+  .submit {
+    margin-top: 54px;
+    width: 161px; height: 74px;
+    background: var(--periwinkle); color: var(--cream);
+    border: 0; cursor: pointer;
+    font: 700 16px "Inter", sans-serif; letter-spacing: .02em;
+    text-shadow: 0 4px 4px rgba(0,0,0,.25);
+  }
+  .submit:hover { filter: brightness(1.12); }
+  .form-note { color: var(--cream); margin-top: 20px; min-height: 24px; }
+
+  /* Haritz / type page */
+  .type-copy { max-width: 1333px; margin: 0 auto; padding: 24px var(--gutter) 120px; font-weight: 600; color: #000; }
+  .type-copy p { margin: 0; }
+  .type-copy ul, .type-copy ol { margin: 0; padding-left: 24px; }
+
+  /* Case studies index */
+  .cs-index { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; max-width: 1100px; margin: 0 auto; padding: 24px var(--gutter) 120px; }
+  .cs-card { background: var(--ink); color: var(--cream); text-decoration: none; display: flex; flex-direction: column; }
+  .cs-card .thumb { background: #fff; aspect-ratio: 16 / 10; overflow: hidden; padding: 6.9% 12%; } /* whole cover visible with white space, like the Book Arts / Design tiles */
+  .cs-card .thumb img { width: 100%; height: 100%; object-fit: contain; transition: transform .4s ease; }
+  .cs-card:hover .thumb img { transform: scale(1.03); }
+  .cs-card h2 { font: 700 28px "Jura", sans-serif; margin: 20px 24px 6px; }
+  .cs-card p { margin: 0 24px 24px; line-height: 1.5; opacity: .9; }
+
+  /* Case study column */
+  .cs-section { padding: 42px 0 60px; }
+  .cs-col { max-width: 640px; margin: 0 auto; padding: 0 clamp(16px, 7.8vw, 50px); }
+  .cs-cream { background: var(--cream); }
+  .cs-ink { background: var(--ink); color: var(--cream); }
+  .cs-light { background: #fcf6ea; }
+  .cs-col p { font-size: 20px; line-height: 1.21; margin: 0 0 56px; }
+  .cs-col .display { margin-bottom: 40px; }
+  .cs-ink .display { color: var(--cream); }
+  .cs-cream .display, .cs-light .display { color: var(--black); }
+  .card {
+    background: #fff; border: 1px solid var(--border);
+    padding: 28px; margin: 0 0 24px; color: var(--black);
+  }
+  .card .cap { font: 600 15px "Inter", sans-serif; color: #737373; margin: 0 0 14px; }
+  .card .cap.dark { color: #000; }
+  .card .bar { height: 2px; background: #e0e0e0; margin-bottom: 14px; }
+  .card img { width: 100%; height: auto; }
+  .swatches { display: flex; gap: 18px; flex-wrap: wrap; }
+  .swatches i { width: 46px; height: 46px; display: block; border: 1px solid transparent; }
+  .fonts { display: flex; justify-content: space-around; align-items: baseline; flex-wrap: wrap; gap: 12px; color: #454545; font-size: clamp(30px, 6vw, 44px); }
+  .f-avenir { font-family: "Avenir", "Avenir Next", "Nunito Sans", sans-serif; }
+  .f-lalezar { font-family: "Lalezar", sans-serif; }
+  .f-inter { font-family: "Inter", sans-serif; }
+  .logo-box { display: flex; align-items: center; justify-content: center; padding: 34px 20px; }
+  .corvid-logo { position: relative; width: 100%; max-width: 418px; aspect-ratio: 418 / 80; }
+  .corvid-logo img { position: absolute; max-width: none; }
+  .circle-art { position: relative; margin: 0 auto 32px; border-radius: 50%; }
+  .circle-art img { position: absolute; max-width: none; }
+  .pair { display: grid; grid-template-columns: 173fr 353fr; gap: 0; }
+  .pair img { height: 100%; object-fit: cover; }
+
+  /* ---------- Case study rebuild (assignment order) ----------
+     .draft = a gap still to be written. Shown in the local/test file (file://) or with ?drafts in the URL;
+     hidden on the live site so half-written sections never show to a stranger. */
+  html:not(.drafts) .draft { display: none !important; }
+  .draft-note { border: 2px dashed currentColor; border-radius: 6px; padding: 14px 18px; margin: 0 0 40px; font: italic 16px/1.45 "Inter", sans-serif; opacity: .85; }
+  .draft-note::before { content: "To write: "; font-style: normal; font-weight: 700; }
+  .cs-col .draft-note p, .draft-note p { font-size: 16px; line-height: 1.45; margin: 6px 0 0; }
+  .ph { display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 10; border: 2px dashed currentColor; border-radius: 6px;
+        padding: 16px; margin: 0 0 40px; text-align: center; font: 600 15px/1.35 "Inter", sans-serif; opacity: .65; }
+  .ph::before { content: "Image: "; font-weight: 700; margin-right: .3em; }
+  .ph.tall { aspect-ratio: 3 / 4; }
+  .cs-lede { font-size: 24px !important; line-height: 1.3 !important; margin: 0 0 28px !important; }
+  .cs-q { font-size: 22px !important; margin-bottom: 10px !important; }
+  .cs-col p.cs-figcap { font: 600 14px/1.4 "Inter", sans-serif; opacity: .75; margin: 0 0 40px; }
+  .cs-meta { list-style: none; padding: 0; margin: 0 0 56px; font: 600 16px/1.7 "Inter", sans-serif; }
+  .cs-meta b { font-family: "Jura", sans-serif; }
+  .vs { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 0 0 24px; }
+  .vs > * { min-width: 0; }
+  .vs .ph { margin: 0; aspect-ratio: 4 / 3; }
+  .vs figure { margin: 0; }
+  .vs .cap { margin-bottom: 8px; }
+  .vs img { width: 100%; height: auto; display: block; }
+  @media (max-width: 560px) { .vs { grid-template-columns: 1fr; } }
+  .phone { max-width: 280px; margin: 0 auto 56px; box-shadow: 0 8px 24px rgba(0,0,0,.18); }
+  .dash { margin: 0 0 40px; box-shadow: 0 8px 24px rgba(0,0,0,.18); }
+  .cs-nav { display: flex; justify-content: space-between; gap: 16px; max-width: 640px; margin: 0 auto; padding: 32px clamp(16px, 7.8vw, 50px) 64px; }
+  .cs-nav a { color: var(--ink); font: 600 16px "Inter", sans-serif; }
+
+  .footer { background: var(--ink); color: var(--cream); text-align: center; padding: 28px 16px; font-size: 14px; }
+
+  @media (max-width: 760px) {
+    .card-row, .grid { grid-template-columns: 1fr 1fr; }
+    .about-body { grid-template-columns: 1fr; }
+    .about-photo { max-width: 423px; }
+    .cs-index { grid-template-columns: 1fr; }
+    .row-2 { grid-template-columns: 1fr; gap: 0; }
+    .about-body p, .detail-copy p { line-height: 30px; }
+  }
+  @media (max-width: 480px) {
+    .card-row, .grid { grid-template-columns: 1fr; }
+    .card { padding: 18px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .hero .slide, .tile img, .cs-card .thumb img { transition: none; }
+  }
+
+  /* Final Product slideshow (click-through of the app screens) */
+  .ss { position: relative; }
+  .ss-stage { display: flex; justify-content: center; }
+  .ss-frame { position: relative; background: #fff; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,.18); }
+  .ss-frame.phone { width: min(300px, 80vw); aspect-ratio: 402 / 874; border-radius: 28px; border: 6px solid var(--black); overflow-y: auto; scrollbar-width: thin; }
+  .ss-frame.desktop { width: 100%; aspect-ratio: 1440 / 1024; border-radius: 6px; }
+  .ss-frame img { width: 100%; height: auto; display: block; }
+  .ss-frame.desktop img { height: 100%; object-fit: contain; }
+  .ss-bar { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 18px; }
+  .ss-bar button { flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: var(--cream); border: 0; font-size: 22px; line-height: 1; cursor: pointer; }
+  .ss-bar button:hover { background: var(--periwinkle); }
+  .ss-bar button:focus-visible, .ss:focus-visible { outline: 3px solid var(--periwinkle); outline-offset: 3px; }
+  .ss-cap { min-width: 0; flex: 1 1 auto; max-width: 340px; text-align: center; font: 600 15px/1.35 "Inter", sans-serif; color: var(--ink); }
+  .ss-cap .n { display: block; font: 700 13px "Jura", sans-serif; letter-spacing: .06em; color: var(--periwinkle); }
+  .ss-desc { max-width: 420px; margin: 4px auto 18px !important; text-align: center; font-size: 17px !important; line-height: 1.4 !important; min-height: 2.8em; }
+  .ss-hint { text-align: center; font-size: 13px; color: #737373; margin: 8px 0 0; }
+  .ss-dots { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
+  .ss-dots button { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--ink); background: transparent; padding: 0; cursor: pointer; }
+  .ss-dots button[aria-current="true"] { background: var(--ink); }
+  .ss-frame.spread { width: 100%; aspect-ratio: 2000 / 637; border-radius: 4px; }
+  .ss-frame.spread img { height: 100%; object-fit: contain; }
+  .band .ss-bar button { background: var(--cream); color: var(--ink); }
+  .band .ss-bar button:hover { background: var(--periwinkle); color: var(--cream); }
+  .band .ss-cap { color: var(--cream); }
+  .band .ss-cap .n { color: var(--cream); opacity: .75; }
+  .band .ss-hint { color: var(--cream); opacity: .75; }
+
+
+  /* =========================================================
+     Portfolio v2 (from the "website p3 – full portfolio" Figma page)
+     ========================================================= */
+  :root { --pad: clamp(16px, 2.8vw, 40px); --rowh: clamp(300px, 42vw, 600px); }
+  .kicker { font: 700 clamp(18px, 2vw, 24px)/1.2 "Jura", sans-serif; color: var(--periwinkle); text-align: center; margin: 0 0 8px; }
+  .kicker a { text-decoration: none; }
+  .kicker a:hover { text-decoration: underline; }
+  .band { background: var(--ink); color: var(--cream); padding: var(--pad) var(--pad) 72px; }
+
+  /* Project tiles */
+  .ptiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .ptiles.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .ptiles.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ptile { display: flex; flex-direction: column; text-decoration: none; color: var(--ink); background: #fff;
+           outline: 3px solid transparent; outline-offset: 0; transition: outline-color .2s; }
+  .ptile:hover, .ptile:focus-visible { outline-color: var(--periwinkle); }
+  .ptile .area { aspect-ratio: 442 / 338; position: relative; overflow: hidden; }
+  /* thumbnails: the whole image always fits inside, with white space around it (the image itself is never stretched) */
+  .ptile .fit { position: absolute; inset: 11% 12%; display: flex; align-items: center; justify-content: center; gap: 5%; }
+  .ptiles.two .area { aspect-ratio: 671 / 449; }
+  .ptile .area img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; min-width: 0; min-height: 0; transition: transform .4s ease; }
+  .ptile .area.set img { flex: 1 1 0; width: 0; height: 100%; }
+  .ptile:hover .area img { transform: scale(1.03); }
+  .ptile .area .soon { font: 600 clamp(44px, 6vw, 96px)/1 "Jura", sans-serif; color: var(--ink); opacity: .9; }
+  .ptile .lbl { background: var(--cream); display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 16px; min-height: 45px; }
+  .ptile .ttl { font: 700 18px/1.2 "Jura", sans-serif; }
+  .tag { flex: none; background: var(--periwinkle); color: var(--cream); border-radius: 999px; padding: 3px 8px;
+         font: 700 12px/1.3 "Jura", sans-serif; letter-spacing: .06em; text-transform: uppercase; }
+  .ptile[hidden] { display: none; }
+
+  /* Filter chips */
+  .filter { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 22px; }
+  .filter .flab { font: 600 16px "Jura", sans-serif; margin-right: 4px; }
+  .chip { font: 700 15px "Jura", sans-serif; color: var(--cream); background: transparent; border: 1.5px solid var(--cream);
+          border-radius: 999px; padding: 6px 16px; cursor: pointer; }
+  .chip[aria-pressed="true"] { background: var(--cream); color: var(--ink); }
+  .chip:hover { filter: brightness(1.15); }
+  .chip:focus-visible { outline: 3px solid var(--periwinkle); outline-offset: 2px; }
+
+  /* Detail page: sideways photo row */
+  .gallery { position: relative; }
+  .photos { display: flex; gap: 24px; overflow-x: auto; padding: 8px 0 16px; scroll-snap-type: x proximity; scrollbar-color: var(--periwinkle) transparent; }
+  /* rows with only a few photos sit in the middle; full rows still start at the left and scroll sideways */
+  .photos > :first-child { margin-left: auto; }
+  .photos > :last-child { margin-right: auto; }
+  .photo { flex: none; height: var(--rowh); scroll-snap-align: start; cursor: zoom-in; background: none; border: 0; padding: 0; }
+  .photo img { height: 100%; width: auto; max-width: none; }
+  .photo.panel { background: #fff; display: flex; align-items: center; justify-content: center; }
+  .photo:focus-visible, .cell:focus-visible { outline: 3px solid var(--cream); outline-offset: 3px; }
+  .row-ctrls { display: flex; align-items: center; gap: 12px; margin-top: 6px; }
+  .row-ctrls .hint { font: 600 14px "Inter", sans-serif; opacity: .8; margin-right: auto; }
+  .row-ctrls button { background: transparent; color: var(--cream); border: 1.5px solid var(--cream); width: 40px; height: 40px; border-radius: 50%; cursor: pointer; font-size: 18px; }
+  .row-ctrls button:disabled { opacity: .3; cursor: default; }
+
+  /* Write-up */
+  .writeup { max-width: 900px; margin: 48px 0 0; }
+  .writeup.centered { max-width: 835px; margin-left: auto; margin-right: auto; } /* Figma: write-up column centered on the page */
+  .writeup .meta { font: 600 15px/1.8 "Inter", sans-serif; color: var(--cream); opacity: .85; margin: 0 0 24px; white-space: pre-line; }
+  .writeup .meta b { color: var(--cream); opacity: 1; }
+  .writeup p.desc { font-size: 18px; line-height: 1.7; margin: 0 0 20px; }
+  .writeup .soon-note { opacity: .7; font-style: italic; }
+  .back { display: inline-block; margin-top: 28px; color: var(--cream); font: 600 15px "Inter", sans-serif; border: 1.5px solid var(--cream); padding: 9px 16px; text-decoration: none; }
+  .back:hover { background: var(--cream); color: var(--ink); }
+
+  /* Hero + grids for big projects */
+  .hero-img { background: #fff; display: flex; align-items: center; justify-content: center; padding: clamp(16px, 3vw, 40px); cursor: zoom-in; border: 0; width: 100%; }
+  .hero-img img { max-height: 560px; width: auto; height: auto; max-width: 100%; object-fit: contain; } /* height:auto keeps covers from stretching */
+  .hero-img.wide img { max-height: none; width: 100%; }
+  .hero-pair { display: grid; grid-template-columns: 348fr 828fr; gap: 24px; }
+  .hero-pair .hero-img img { max-height: 516px; }
+  .sec-h { font: 700 clamp(24px, 3vw, 32px) "Jura", sans-serif; margin: 56px 0 18px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 22px; }
+  .tabs [role="tab"] { font: 700 15px "Jura", sans-serif; color: var(--cream); background: transparent; border: 1.5px solid var(--cream); padding: 8px 18px; cursor: pointer; }
+  .tabs [role="tab"][aria-selected="true"] { background: var(--cream); color: var(--ink); }
+  .tabs [role="tab"]:focus-visible { outline: 3px solid var(--periwinkle); outline-offset: 2px; }
+  .tabpanel h3 { font: 700 26px "Jura", sans-serif; margin: 0 0 10px; }
+  .tabpanel .meta { white-space: pre-line; font: 600 15px/1.8 "Inter", sans-serif; opacity: .85; margin: 0 0 14px; }
+  .tabpanel p.desc { max-width: 900px; font-size: 18px; line-height: 1.7; margin: 0 0 24px; }
+  .cells { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .cell { background: #fff; aspect-ratio: 668 / 460; padding: 28px; display: flex; align-items: center; justify-content: center; cursor: zoom-in; border: 0; }
+  .cell img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+  .cell.full { grid-column: 1 / -1; aspect-ratio: 1354 / 460; }
+  .cells.spreads .cell { aspect-ratio: auto; padding: 0; background: none; }
+  .cells.spreads .cell img { width: 100%; }
+  .cells.pages { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .cells.pages .cell { grid-column: span 2; aspect-ratio: auto; height: 300px; padding: 46px; }
+  .cells.pages .cell.half { grid-column: span 3; }
+  .click-note { font-size: 14px; opacity: .75; margin: 14px 0 0; }
+
+  /* Haritz typeface page */
+  @font-face { font-family: "Haritz"; src: url("assets/fonts/haritz.woff2") format("woff2"); font-display: swap; }
+  /* Ligatures on everywhere (Safari drops them when letter-spacing is set unless asked explicitly), so the TZ in HARITZ always joins */
+  .f-haritz { font-family: "Haritz", "Jura", sans-serif; font-weight: 400; font-variant-ligatures: common-ligatures; font-feature-settings: "liga" 1, "clig" 1; }
+  /* No opacity here: Safari puts faded text on its own layer and crops Haritz's overhanging H, R and Z; padding leaves room for the swashes */
+  /* --hz-green: the mid green from the Haritz zine (0.49 0.541 0.412 in the .ai) */
+  :root { --hz-green: #7d8a69; }
+  /* the .soon font shorthand resets font-variant-ligatures, which makes WebKit drop the TZ ligature at large sizes: set it again */
+  .ptile .area .soon.f-haritz { font-family: "Haritz", "Jura", sans-serif; font-weight: 400; letter-spacing: .02em; opacity: 1; padding: .12em .14em; position: relative; top: .13em;
+    font-variant-ligatures: common-ligatures; font-feature-settings: "liga" 1, "clig" 1; color: var(--hz-green); } /* ink centered in the tile, level with the other covers */
+  /* Type Design page: HARITZ spans the same share of its tile as the GIAHA cover (about 76% of the width) */
+  #grid-type .ptile .area { container-type: inline-size; }
+  #grid-type .ptile .area .soon.f-haritz { font-size: 28cqw; }
+  .title-band h1.f-haritz { font-weight: 400; letter-spacing: .03em; }
+  /* Haritz title band: bigger wordmark + zine tagline */
+  .title-band.hz-title { padding: clamp(56px, 8vw, 120px) var(--gutter) clamp(48px, 7vw, 104px); }
+  .title-band.hz-title h1.f-haritz { font-size: clamp(96px, 19vw, 280px); line-height: 1.1; margin-top: .25em; margin-bottom: -.13em; letter-spacing: .03em; }
+  .title-band.hz-title .hz-tag { font-size: clamp(22px, 2.8vw, 40px); line-height: 1.25; margin: clamp(14px, 2vw, 26px) auto 0; text-align: center; color: var(--ink); letter-spacing: .03em; }
+  /* Zine pages 03 + 05 side by side at the top (exported from the Illustrator zine file) */
+  .hz-zpages { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 32px); max-width: 1240px; margin: 0 auto; }
+  .hz-zpages .zp { display: block; padding: 0; border: 0; background: none; cursor: zoom-in; }
+  .hz-zpages img { display: block; width: 100%; height: auto; }
+  .hz-zpages + .click-note { text-align: center; }
+  /* Process / inspiration photos: full-width sideways rows like the other project pages */
+  .hz-block { margin: 0 0 clamp(36px, 5vw, 64px); }
+  .hz-block h3 { font: 700 24px "Jura", sans-serif; margin: 0 0 10px; }
+  .hz-block > p { font-size: 18px; line-height: 1.7; margin: 0 0 18px; max-width: 900px; }
+  .hz-block .gallery { margin-top: 18px; }
+  .hz-blank { aspect-ratio: 2 / 3; border: 2px dashed rgba(255,245,224,.35); cursor: default; }
+  .hz-text.hz-note { margin: 26px 0 0; }
+  .hz-status { max-width: 835px; margin: 28px auto 0; font-style: italic; opacity: .8; text-align: center; }
+  .hz-text { max-width: 900px; font-size: 18px; line-height: 1.7; margin: 0 0 24px; }
+  .hz-wrap { display: grid; grid-template-columns: minmax(220px, 300px) minmax(0, 1fr); gap: 24px; align-items: start; }
+  .hz-view { position: sticky; top: 90px; background: var(--cream); color: var(--ink); text-align: center; padding: 18px 16px 16px; }
+  .hz-view .g { display: flex; align-items: center; justify-content: center; height: 220px; font-size: 150px; line-height: 1; white-space: nowrap; overflow: hidden; }
+  .hz-view .g.wide { font-size: 104px; }
+  .hz-view .n { font: 700 18px "Jura", sans-serif; margin: 8px 0 2px; }
+  .hz-view .u { font: 600 13px "Inter", sans-serif; opacity: .65; margin: 0; }
+  .hz-sub { font: 700 20px "Jura", sans-serif; margin: 26px 0 12px; }
+  .hz-sub:first-child { margin-top: 0; }
+  .hz-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); gap: 8px; }
+  .hz-grid.lig { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
+  .gcell { aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+           background: transparent; color: var(--cream); border: 1.5px solid rgba(255,245,224,.35); cursor: pointer; padding: 4px; font-size: 40px; line-height: 1; }
+  .hz-grid.lig .gcell { aspect-ratio: 4 / 3; }
+  .gcell small { font: 600 11px "Inter", sans-serif; opacity: .7; letter-spacing: .04em; }
+  .gcell:hover, .gcell[aria-pressed="true"] { background: var(--cream); color: var(--ink); border-color: var(--cream); }
+  .gcell:focus-visible { outline: 3px solid var(--periwinkle); outline-offset: 2px; }
+  .gl { display: inline-block; line-height: 1; }
+  .hz-aa { display: grid; grid-template-columns: repeat(2, minmax(0, 180px)); gap: 18px; margin: 26px 0 0; }
+  .hz-pair { display: grid; gap: 32px; margin-top: 36px; align-items: end; }
+  .hz-traits .hz-sub { margin-top: 0; }
+  .hz-aa .g { display: flex; align-items: center; justify-content: center; height: 130px; }
+  .hz-aa figure { margin: 0; background: var(--cream); color: var(--ink); text-align: center; padding: 14px; }
+  .hz-aa .g { font-size: 100px; line-height: 1.1; }
+  .hz-aa figcaption { font: 700 15px "Jura", sans-serif; }
+  .hz-traits { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+  .hz-poster { border: 2px dashed rgba(255,245,224,.5); aspect-ratio: 2 / 3; display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; opacity: .8; font: 700 18px "Jura", sans-serif; }
+  .hz-traits ol { margin: 0; padding-left: 0; list-style: none; font-size: 18px; line-height: 1.7; }
+  .hz-story { font: 700 clamp(20px, 2.4vw, 28px)/1.45 "Jura", sans-serif; max-width: 900px; margin: 22px auto 0; text-align: center; color: var(--ink); }
+  .hz-ph { border: 2px dashed rgba(255,245,224,.45); display: flex; align-items: center; justify-content: center; text-align: center;
+           padding: 20px; min-height: 220px; font: 700 16px "Jura", sans-serif; opacity: .75; }
+  .hz-quotes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 0 0 8px; }
+  .hz-quote { margin: 0; background: var(--cream); color: var(--ink); padding: 24px 22px; display: flex; flex-direction: column; gap: 14px; }
+  .hz-quote blockquote { margin: 0; font: italic 400 18px/1.6 "Inter", sans-serif; }
+  .hz-quote figcaption b { display: block; font: 700 18px "Jura", sans-serif; }
+  .hz-quote figcaption span { font-size: 14px; opacity: .75; }
+  .hz-steps { counter-reset: step; display: grid; gap: 28px; }
+  .hz-step { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 28px; align-items: center; }
+  .hz-step:nth-child(even) > .hz-ph { order: -1; }
+  .hz-step h3 { font: 700 24px "Jura", sans-serif; margin: 0 0 10px; }
+  .hz-step p { font-size: 18px; line-height: 1.7; margin: 0; }
+  .hz-step p + p { margin-top: 16px; }
+  .hz-shot { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+  .hz-shot img { display: block; width: 100%; height: auto; }
+  .hz-more { position: absolute; right: 10px; bottom: 10px; background: var(--cream); color: var(--ink); font: 700 14px "Jura", sans-serif; padding: 6px 10px; }
+  .hz-fb { display: grid; gap: 18px; }
+  .hz-fb h3 { font: 700 22px "Jura", sans-serif; margin: 10px 0 0; }
+  .hz-fb .hz-quotes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hz-fb .hz-quote p { margin: 0; font-size: 17px; line-height: 1.6; }
+  @media (max-width: 760px) {
+    .hz-zpages { grid-template-columns: 1fr; }
+    .hz-quotes, .hz-step { grid-template-columns: 1fr; }
+    .hz-step:nth-child(even) > .hz-ph { order: 0; }
+    .hz-wrap, .hz-traits, .hz-pair { grid-template-columns: 1fr !important; }
+    .hz-view { position: static; }
+    .hz-view { padding: 10px; }
+    .hz-view .g { height: 110px; font-size: 84px; }
+    .hz-view .g.wide { font-size: 64px; }
+  }
+
+  /* Lightbox */
+  .lb { position: fixed; inset: 0; z-index: 100; background: rgba(10, 0, 40, .94); display: none; align-items: center; justify-content: center; padding: 56px 72px; }
+  .lb.open { display: flex; }
+  .lb img { max-width: 100%; max-height: 100%; width: auto; height: auto; background: #fff; box-shadow: 0 10px 40px rgba(0,0,0,.5); }
+  .lb button { position: absolute; background: transparent; color: var(--cream); border: 1.5px solid var(--cream); border-radius: 50%; width: 48px; height: 48px; font-size: 22px; cursor: pointer; }
+  .lb button:hover { background: var(--cream); color: var(--ink); }
+  .lb .x { top: 16px; right: 16px; }
+  .lb .prev { left: 14px; top: 50%; transform: translateY(-50%); }
+  .lb .next { right: 14px; top: 50%; transform: translateY(-50%); }
+  .lb .count { position: absolute; bottom: 16px; left: 0; right: 0; text-align: center; color: var(--cream); font: 600 14px "Inter", sans-serif; }
+
+  @media (max-width: 960px) {
+    .ptiles.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 760px) {
+    .ptiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cells, .hero-pair { grid-template-columns: 1fr; }
+    .cell.full { aspect-ratio: 668 / 460; }
+    .cells.pages { grid-template-columns: 1fr 1fr; }
+    .cells.pages .cell, .cells.pages .cell.half { grid-column: span 1; height: 220px; padding: 20px; }
+    .lb { padding: 56px 12px; }
+    .lb .prev, .lb .next { top: auto; bottom: 8px; transform: none; }
+  }
+  @media (max-width: 480px) {
+    .ptiles, .ptiles.four, .ptiles.two { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="banner" aria-hidden="false">
+    <img src="assets/leaf-b.svg" alt="" style="left:calc(11/1440*100%);top:calc(24/197*100%);width:calc(160/1440*100%);height:calc(155/197*100%)">
+    <img src="assets/leaf-c.svg" alt="" style="left:calc(187/1440*100%);top:calc(34/197*100%);width:calc(258/1440*100%);height:calc(131/197*100%)">
+    <img src="assets/leaf-a.svg" alt="" style="left:calc(453/1440*100%);top:calc(21/197*100%);width:calc(160/1440*100%);height:calc(156/197*100%)">
+    <img src="assets/leaf-oval.svg" alt="" style="left:calc(639/1440*100%);top:calc(16/197*100%);width:calc(147/1440*100%);height:calc(169/197*100%)">
+    <img src="assets/logo-gj.svg" alt="" style="left:calc(664/1440*100%);top:calc(56/197*100%);width:calc(98/1440*100%);height:calc(99/197*100%)">
+    <img src="assets/leaf-b.svg" alt="" style="left:calc(814/1440*100%);top:calc(24/197*100%);width:calc(160/1440*100%);height:calc(155/197*100%)">
+    <img src="assets/leaf-c.svg" alt="" style="left:calc(994/1440*100%);top:calc(34/197*100%);width:calc(258/1440*100%);height:calc(131/197*100%)">
+    <img src="assets/leaf-a.svg" alt="" style="left:calc(1273/1440*100%);top:calc(21/197*100%);width:calc(160/1440*100%);height:calc(156/197*100%)">
+    <a class="home-link" href="#home" aria-label="GJ — home"></a>
+  </div>
+  <nav class="nav" aria-label="Main">
+    <ul>
+      <li class="has-dropdown">
+        <button type="button" aria-expanded="false" aria-controls="work-menu" id="work-btn">Work</button>
+        <ul class="dropdown" id="work-menu">
+          <li><a href="#case-studies">Case Studies</a></li>
+          <li><a href="#design-branding">Design/Branding</a></li>
+          <li><a href="#book-arts">Book Arts</a></li>
+          <li><a href="#type-design">Type Design</a></li>
+          <!-- Socials hidden for now; uncomment to bring it back:
+          <li><span title="Coming soon">Socials</span></li> -->
+        </ul>
+      </li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+
+<main>
+
+<!-- ============ HOME ============ -->
+<section class="page" id="page-home" data-route="home">
+  <div class="title-band"><h1 class="display" style="color:var(--ink)">Recent Projects</h1></div>
+  <div class="band"><div class="ptiles four" id="home-cards"></div></div>
+</section>
+
+<!-- ============ CASE STUDIES ============ -->
+<section class="page" id="page-case-studies" data-route="case-studies">
+  <div class="title-band"><h1 class="display" style="color:var(--ink)">Case Studies</h1></div>
+  <div class="cs-index">
+    <a class="cs-card" href="#prosody">
+      <div class="thumb"><img src="assets/prosody-final-design.png" alt=""></div>
+      <h2>Prosody</h2>
+      <p>A mobile app and earpiece that help people recognize vocal emotion and navigate conflict.</p>
+    </a>
+    <a class="cs-card" href="#corvid-capital">
+      <div class="thumb"><img src="assets/corvid-dashboard.png" alt=""></div>
+      <h2>Corvid Capital</h2>
+      <p>A banking web app that helps people with tipped income save toward a big goal.</p>
+    </a>
+  </div>
+</section>
+
+<!-- ============ PROSODY (Analog case study, assignment order) ============ -->
+<article class="page" id="page-prosody" data-route="prosody">
+  <section class="cs-section cs-cream">
+    <div class="cs-col">
+      <h1 class="display">Prosody</h1>
+      <p class="cs-lede">Prosody is an app for people who have trouble recognizing conflict as it arises in conversation.</p>
+      <ul class="cs-meta">
+        <li><b>Platform:</b> Mobile app</li>
+        <li><b>Role:</b> Student designer</li>
+        <li><b>Timeline:</b> September 10, 2026 – present</li>
+        <li><b>Tools:</b> Figma, Illustrator, Claude (used only for revisions after the assignment was turned in)</li>
+      </ul>
+
+      <h2 class="h2">The skill, and who is losing it</h2>
+      <div class="circle-art" style="width:225px;height:225px">
+        <img src="assets/prosody-persona-circle.svg" alt="" style="inset:0;width:100%;height:100%">
+        <img src="assets/prosody-persona-icon.svg" alt="Line illustration of Charlie, the persona" style="left:37px;top:21px;width:154.5px;height:182px">
+      </div>
+      <p>Charlie is a 24-year-old young professional in Reno, Nevada, who works full time at an office and wants to get along with his coworkers. He has low vision and trouble recognizing faces, so he often can't tell when someone is upset. Small misunderstandings turn into conflicts he doesn't know how to resolve, and he tends to avoid people afterward. Team lunches and after-work events haven't helped, because he keeps missing cues like someone being sad or angry.</p>
+      <p>Prosody is a mobile app made for people who struggle with conflict resolution and recognizing facial expressions due to low vision, autism, prosopagnosia, etc. This app connects to an earpiece device called Prosody which will alert an individual if a situation is becoming unsafe by listening to changes in vocal inflection. The app not only helps you connect and access prosody but it also tests you by playing audio recordings of different vocal inflection and severity levels categorized by emotion to help individuals practice recognition skills as well as including a journaling, therapy, and global feature.</p>
+      <p>The skill is conflict resolution and recognizing emotions. It is hardest for people who have trouble understanding social cues due to low vision, autism, and more. If Charlie can't get better at conflict resolution, he could lose his job and his friends.</p>
+
+      <h2 class="h2">The name and two adjectives</h2>
+      <div class="card">
+        <p class="cap dark" style="color:var(--black)">High Contrast, Accessible, Simple</p>
+        <div class="bar"></div>
+        <div class="swatches" aria-label="Color palette">
+          <i style="background:#0040ff" title="#0040FF"></i>
+          <i style="background:#595959" title="#595959"></i>
+          <i style="background:#fff;border-color:#595959" title="#FFFFFF"></i>
+        </div>
+      </div>
+      <div class="card">
+        <p class="cap dark">Uplifting &amp; Supportive</p>
+        <div class="bar"></div>
+        <div class="logo-box"><img src="assets/prosody-logo.svg" alt="Prosody logo" style="width:100%;max-width:370px"></div>
+      </div>
+      <div class="card" style="margin-bottom:48px">
+        <div class="bar"></div>
+        <div class="fonts"><span class="f-avenir">Avenir</span><span class="f-lalezar">Lalezar</span><span class="f-inter">Inter</span></div>
+      </div>
+      <p>Prosody was designed with the intent of being simplistic and not overwhelming for the user. I wanted to use simple line art graphics over photography and illustration. The user flow is intentionally simplistic so it is easy to navigate for low vision individuals and the text size is intentionally enlarged and stylistically simplistic.</p>
+      <p>Prosody is the rhythm, pitch, and part of your voice that carries emotion, which is exactly what the app helps people practice. My two adjectives were uplifting and supportive. The simple line art instead of photos offers support, and the bright blue color palette and friendly icon are uplifting.</p>
+    </div>
+  </section>
+
+  <section class="cs-section cs-ink">
+    <div class="cs-col">
+      <h2 class="h2">What Charlie does instead, now</h2>
+      <p>Although there are apps like “Be my Eyes” that allow volunteers to help completely blind people with certain tasks via video call, there are no apps on the market that tackle the actual problem of not being able to recognize facial expressions or handle the conflict that can arise from this. As for the actual Prosody listening device, there are apps that can read for individuals or describe the scene in front of them, but there is nothing that actually warns them about potential danger or that senses potential conflict. The prosody app combines both into something that is easy to use and accessible for a wider range of people.</p>
+      <p>Right now, Charlie's answer is avoidance. After a misunderstanding he pulls away from the coworker instead of fixing it. That keeps him out of the next argument, but the conflict never gets resolved and he drifts further from his team.</p>
+
+      <h2 class="h2">The system map</h2>
+      <figure class="card" style="margin:0 0 24px">
+        <figcaption class="cap">System Map</figcaption>
+        <div class="bar"></div>
+        <img src="assets/prosody-system-map-v2.png" alt="Prosody system map, updated to match the prototype: opening screen, home, profile, and six sections — Journal, Prosody, Vocal Practice, Anger Practice, Therapy, Friends">
+      </figure>
+      <p>I chose six main sections because together they cover community, help, practice, and reflection. Adding features like videos or a feed would disrupt the simple, calming environment of the app.</p>
+
+      <h2 class="h2">The user flow</h2>
+      <figure class="card" style="margin:0 0 24px">
+        <figcaption class="cap">User Flow</figcaption>
+        <div class="bar"></div>
+        <img src="assets/prosody-user-flow.png" alt="Prosody user flow diagram">
+      </figure>
+      <p>The main flow is practicing vocal inflection: reading informational content, viewing his own emotional highlights from the Prosody earpiece, listening to vocal samples, and taking quizzes. While the earpiece listens, Charlie feels two buzzes in his ear when it senses dangerous vocals escalating. On his first visit, he can connect with friends once he fills out his profile with his interests. Vocal practice is always open to him, and he can choose to add to his journal later.</p>
+      <h2 class="h2">Wiring</h2>
+      <figure class="card" style="margin:0 0 56px">
+        <figcaption class="cap">Prototype Connections</figcaption>
+        <div class="bar"></div>
+        <img src="assets/prosody-wiring.png" alt="Prosody prototype wiring">
+      </figure>
+
+      <h2 class="h2">My kit</h2>
+      <p>I built the logo, some of the icons, the nav bar, and the page layouts.</p>
+    </div>
+  </section>
+
+  <section class="cs-section cs-cream">
+    <div class="cs-col">
+      <h2 class="h2" style="text-align:center">Product walkthrough</h2>
+      <div class="ss" data-ss="prosody" style="margin-bottom:56px"></div>
+      <figure class="card" style="margin:0 0 56px">
+        <figcaption class="cap">Updated Design</figcaption>
+        <div class="bar"></div>
+        <img src="assets/prosody-final-design.png" alt="All final Prosody screens">
+      </figure>
+
+      <h2 class="h2">The hard parts</h2>
+      <p style="margin-bottom:32px">Although my original design is not a far cry from my final revised one, there are a few key things that I changed.</p>
+      <h3 class="h2 cs-q">Can someone with low vision see it?</h3>
+      <p style="margin-bottom:32px">Initially, my light blue color palette was not high enough contrast for people with low vision to clearly see. The final screens use a bright, high-contrast blue (#0040FF) against white.</p>
+      <h3 class="h2 cs-q">Can they read it?</h3>
+      <p style="margin-bottom:32px">My typography was far too small and dense. In the final screens the text size is intentionally enlarged and stylistically simplistic.</p>
+      <h3 class="h2 cs-q">Can they use it?</h3>
+      <p style="margin-bottom:32px">The main user interactive element of Prosody included a visually overcomplicated screen with little interaction or flow. The final version breaks practice into simple steps: listen, pick an emotion, and get feedback.</p>
+      <div class="card" style="margin:0 0 12px">
+        <div class="vs">
+          <figure><figcaption class="cap">Before</figcaption><img src="assets/prosody-trial.png" alt="Original Prosody screens before revision"></figure>
+          <figure><figcaption class="cap">After</figcaption><img src="assets/prosody-final-design.png" alt="Revised Prosody screens"></figure>
+        </div>
+      </div>
+      <p class="cs-figcap">Left: before revisions, with light blue, small type, and a crowded practice screen. Right: the final screens I kept, with higher contrast, larger type, and a simpler flow.</p>
+      <h3 class="h2 cs-q">What I would change next</h3>
+      <p>Next, I would test Prosody with real users who have low vision, and add more emotions to practice beyond anger.</p>
+      <h2 class="h2">Looking back</h2>
+      <p style="margin-bottom:24px">This project taught me how important revision and feedback are. Revision and trial and error made Prosody even more accessible, and it would not have gotten to that point without feedback and sharing my work with other people.</p>
+      <p style="margin-bottom:0"><a href="#contact" style="color:inherit;font-weight:600">Get in touch →</a></p>
+    </div>
+  </section>
+
+  <div class="cs-nav"><a href="#case-studies">← All case studies</a><a href="#corvid-capital">Corvid Capital →</a></div>
+</article>
+
+<!-- ============ CORVID CAPITAL (Kakeibo case study, assignment order) ============ -->
+<article class="page" id="page-corvid-capital" data-route="corvid-capital">
+  <section class="cs-section cs-cream">
+    <div class="cs-col">
+      <h1 class="display">Corvid Capital</h1>
+      <p class="cs-lede">Corvid Capital is a banking web app that helps people with tip-based income save toward a big goal.</p>
+      <ul class="cs-meta">
+        <li><b>Platform:</b> Desktop web app</li>
+        <li><b>Role:</b> Student designer</li>
+        <li><b>Timeline:</b> Six weeks, October 13 – November 19, 2026</li>
+        <li><b>Tools:</b> Figma, Illustrator, Claude</li>
+      </ul>
+
+      <h2 class="h2">Anne, her goal, and what makes it hard</h2>
+      <img src="assets/corvid-persona.png" alt="Anne, the persona, holding her child" style="width:289px;max-width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%;clip-path:circle(49.4% at 50% 50%);margin:0 auto 32px;display:block">
+      <p>Anne is a 25 year old single mom who works as a waitress and gets irregular tips that are season dependent. She is living in an apartment and wants to take a loan out on a home so that her and her child have more space and a place to call their own</p>
+      <p>She needs to keep track of her paychecks so she can see how much she is saving toward her goal and how much spending money she has to support her child.</p>
+
+      <h2 class="h2">What I'm proposing</h2>
+      <p>Corvid Capital is a banking and financial web app that helps people save up for a big goal. It is designed specifically for people working a job where they get a scheduled paycheck but also get additional cash through tips. It allows them to track that cash and put it towards their goal if they choose to do so.</p>
+
+      <h2 class="h2">The hard parts</h2>
+      <h3 class="h2 cs-q">How do you track cash that the bank never sees?</h3>
+      <p style="margin-bottom:32px">Anne logs the tips she makes on the Tip Jar page. When she is ready to deposit them, she drops them off at the ATM and Corvid Capital updates the amount added toward her goal.</p>
+      <h3 class="h2 cs-q">How do you make banking feel less intimidating for someone in her 20s?</h3>
+      <p style="margin-bottom:32px">I used fun, bright illustrations and Corvid, a raven mascot who checks in with Anne on her progress, so the app feels less intimidating than traditional banking apps.</p>
+      <h3 class="h2 cs-q">How do you show savings progress when income changes every week?</h3>
+      <p>A bar chart shows Anne a tip breakdown for each week, along with a tip estimate so she can see how the holidays might affect her tips.</p>
+    </div>
+  </section>
+
+  <section class="cs-section cs-ink">
+    <div class="cs-col">
+      <h2 class="h2">The teardown</h2>
+      <figure class="card" style="margin:0 0 24px">
+        <figcaption class="cap">Initial Research</figcaption>
+        <div class="bar"></div>
+        <img src="assets/corvid-research.png" alt="Initial financial research notes">
+      </figure>
+      <p>Before designing, I analyzed other banking apps. Two findings shaped my decisions. Most banking apps don't track cash at all, which led to the Tip Jar. Most banking apps also feel corporate and cold, which led to the mascot and the bright, fun colors.</p>
+
+      <h2 class="h2">The wireframes</h2>
+      <div class="card" style="margin:0 0 24px">
+        <div class="vs">
+          <figure><figcaption class="cap">Early wireframes</figcaption><img src="assets/corvid-wireframes.png" alt="All Corvid Capital wireframes"></figure>
+          <figure><figcaption class="cap">Final wireframes</figcaption><img src="assets/corvid-final-wireframes.png" alt="Final Corvid Capital wireframes"></figure>
+        </div>
+      </div>
+      <p>The wireframes started out very experimental, since I had so many of them. Once I decided the direction I wanted to go in, it was easy to narrow them down to four final wireframes and build off of them.</p>
+
+      <h2 class="h2">The library</h2>
+      <div class="card">
+        <p class="cap dark" style="color:var(--black)">Approachable</p>
+        <div class="bar"></div>
+        <div class="swatches" aria-label="Color palette">
+          <i style="background:#3e04a9" title="#3E04A9"></i>
+          <i style="background:#ffcd06" title="#FFCD06"></i>
+          <i style="background:#ac00db" title="#AC00DB"></i>
+          <i style="background:#180057" title="#180057"></i>
+          <i style="background:#f5f5f5;border-color:#b8b8b8" title="#F5F5F5"></i>
+        </div>
+      </div>
+      <div class="card">
+        <p class="cap dark">Encouraging</p>
+        <div class="bar"></div>
+        <div class="logo-box" style="background:var(--ink)">
+          <div class="corvid-logo" role="img" aria-label="Corvid Capital logo">
+            <img src="assets/corvid-logo-mark.svg" alt="" style="left:0;top:0;width:21.05%;height:100%">
+            <img src="assets/corvid-logo-eye.svg" alt="" style="left:10.29%;top:36.75%;width:6.2%;height:32%">
+            <img src="assets/corvid-logo-sparkle.svg" alt="" style="left:17.7%;top:12.25%;width:8.52%;height:40.5%">
+            <img src="assets/corvid-logo-text.svg" alt="" style="left:22.97%;top:38.6%;width:77.03%;height:57.5%">
+          </div>
+        </div>
+      </div>
+      <div class="card" style="margin-bottom:24px">
+        <div class="bar"></div>
+        <div class="fonts"><span class="f-lalezar">Lalezar</span><span class="f-inter">Inter</span></div>
+      </div>
+      <figure class="card" style="margin:0 0 24px">
+        <figcaption class="cap">Design System</figcaption>
+        <div class="bar"></div>
+        <div class="pair">
+          <img src="assets/corvid-ds-2.png" alt="Design system components">
+          <img src="assets/corvid-ds-1.png" alt="Design system buttons and states" style="object-position:30% 50%">
+        </div>
+      </figure>
+      <p>Corvid Capital was designed with the intent of being fun and bright. I wanted to use fun illustrations that made the web app feel less intimidating than traditional banking apps, especially since the user is a young adult in her 20s. It was vital to me that every screen I designed was fully built out before introducing Claude.</p>
+      <p style="margin-bottom:32px"><b>Corvid,</b> my raven mascot, checks in with Anne on her financial progress and gives her advice and progress reports. Ravens are part of the Corvid family which is an extremely smart and crafty group of birds making them perfect financial managers.</p>
+      <div class="circle-art" style="width:299px;max-width:100%;aspect-ratio:1;margin-bottom:24px">
+        <img src="assets/corvid-mascot-circle.svg" alt="" style="inset:0;width:100%;height:100%">
+        <img src="assets/corvid-crow-outline.svg" alt="" style="left:12.7%;top:13.4%;width:67.9%;height:74.6%">
+        <img src="assets/corvid-crow-body.svg" alt="Corvid, the raven mascot" style="left:16.6%;top:17.1%;width:65.2%;height:66.1%">
+      </div>
+      <p>A mascot and a way to log cash tips aren't found in regular banking apps, so I designed Corvid and the Tip Jar myself.</p>
+    </div>
+  </section>
+
+  <section class="cs-section cs-cream">
+    <div class="cs-col">
+      <h2 class="h2">One moment, four screens</h2>
+      <p style="margin-bottom:40px">This app accounts for cash tips in addition to a scheduled digital payment. Since tips are in cash, Anne is not able to see how they are affecting her goal or progress but tips page lets her change that. She can log the tips she makes and when she is ready to deposit them, she can drop them off at the atm and Corvid Capital will then update the amount added towards her goal. The mascot also appears on this page telling her about her tips for the week and there is also a bar chart showing her a tip breakdown for each week as well as a tip estimate so she can see how the holidays might affect her tips.</p>
+      <div class="ss" data-ss="corvid" style="margin-bottom:56px"></div>
+      <figure class="card" style="margin:0">
+        <figcaption class="cap">Final Design</figcaption>
+        <div class="bar"></div>
+        <img src="assets/corvid-final-design.png" alt="All final Corvid Capital screens">
+      </figure>
+    </div>
+  </section>
+
+  <section class="cs-section cs-ink">
+    <div class="cs-col">
+      <h2 class="h2">The states</h2>
+      <p style="margin-bottom:24px">When Anne is behind, Corvid tells her so, and the progress bar shows nothing filled in, or only the last big milestone she hit. When she tries to move more money than she has, she gets a message right after she tries, letting her know there isn't enough in that account.</p>
+      <div class="card" style="margin:0 0 56px">
+        <div class="vs">
+          <figure><figcaption class="cap">The bad month · 03 Goal / behind</figcaption><img src="assets/corvid-state-behind.png" alt="Your Goal screen in the behind state: Corvid says 'You are behind' and every recent contribution is below target"></figure>
+          <figure><figcaption class="cap">The save that fails · 04 Move / validation error</figcaption><img src="assets/corvid-state-error.png" alt="The Move screen with a validation error: $25,000 is more than the $19,970 available in Checking"></figure>
+        </div>
+      </div>
+
+      <h2 class="h2">The fifth screen</h2>
+      <p style="margin-bottom:32px">The wireframes, illustrations, colors, and layouts are all my own work. I waited to bring in Claude Code until the very end of the project, where it helped create different states for each of my main screens and collaborate on a new fifth screen catered to Anne's needs, based on all of my previous work. Below is my write-up of every change Claude made, along with what I improved and changed.</p>
+      <figure class="card" style="margin:0 0 24px">
+        <figcaption class="cap">Screens refined with Claude Code</figcaption>
+        <div class="bar"></div>
+        <img src="assets/corvid-claude.png" alt="Screens refined with Claude Code">
+      </figure>
+      <h3 class="h2 cs-q">What Claude got wrong</h3>
+      <p style="margin-bottom:32px">My original brief was just "make a tip jar page," and I did not specify which charts and graphs to include. Claude made up the rest: extra graphs, charts, and breakdowns, a line chart of purchases that was not in the brief, a new lilac color that does not fit my brand colors, a type size that does not match my library, and a new side navigation bar instead of my top one.</p>
+      <h3 class="h2 cs-q">What that said about my file</h3>
+      <p style="margin-bottom:32px">Many of the problems traced back to a brief that was too open. Once I fixed it, all the key points I mentioned were covered and each section gave new, important information. Extra information was combined into one visual that is easier to understand, so you can see how the holidays will affect tips without too much clutter. The one gap that belongs in my library is the typography next to the tip jar total, which is way too large and does not match.</p>
+      <h3 class="h2 cs-q">What is still wrong</h3>
+      <p>The way the information is displayed in this week's events. I think it can be separated better so it makes more sense and is easier to understand quickly.</p>
+
+      <h2 class="h2">The prototype</h2>
+      <p style="margin-bottom:32px">All five screens made it into a working HTML prototype that you can click through. In HTML, some things were added that I did not ask for, like extra buttons, while some of the graphs and charts I had did not work at all.</p>
+      <figure class="card" style="margin:0 0 16px">
+        <figcaption class="cap">Working prototype · Tip Jar</figcaption>
+        <div class="bar"></div>
+        <img src="assets/corvid-prototype.png" alt="The Tip Jar screen running in the HTML prototype">
+      </figure>
+      <p><a href="corvid-prototype.html" target="_blank" rel="noopener" style="color:inherit;font-weight:600">Open the working prototype →</a></p>
+    </div>
+  </section>
+
+  <section class="cs-section cs-cream">
+    <div class="cs-col">
+      <h2 class="h2">How I would know, and what I would change</h2>
+      <p style="margin-bottom:32px">I would have people who earn cash tips test the app to see if it is a realistic way to track their cash flow. Next, I would like to experiment with more advanced payment breakdowns and graphs, so the user gets an even better idea of where their money is going and how it is being divided up toward their goal.</p>
+      <h2 class="h2">Looking back</h2>
+      <p style="margin-bottom:24px">This project taught me how much detail has to go into financial apps. You are not only tracking what the user is spending now, but also their past and future spending habits.</p>
+      <p style="margin-bottom:0"><a href="#contact" style="color:inherit;font-weight:600">Get in touch →</a></p>
+    </div>
+  </section>
+  <div class="cs-nav"><a href="#prosody">← Prosody</a><a href="#case-studies">All case studies →</a></div>
+</article>
+
+
+<!-- ============ DESIGN & BRANDING (grid) ============ -->
+<section class="page" id="page-design-branding" data-route="design-branding">
+  <div class="title-band"><h1 class="display" style="color:var(--ink)">Design &amp; Branding</h1></div>
+  <div class="band">
+    <div class="filter" role="group" aria-label="Filter projects">
+      <span class="flab">Filter by:</span>
+      <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+      <button class="chip" type="button" data-filter="Poster" aria-pressed="false">Posters</button>
+      <button class="chip" type="button" data-filter="Branding" aria-pressed="false">Branding</button>
+      <button class="chip" type="button" data-filter="Print Stickers" aria-pressed="false">Print &amp; Stickers</button>
+    </div>
+    <div class="ptiles" id="grid-design"></div>
+  </div>
+</section>
+
+<!-- ============ BOOK ARTS (grid) ============ -->
+<section class="page" id="page-book-arts" data-route="book-arts">
+  <div class="title-band"><h1 class="display" style="color:var(--ink)">Book Arts</h1></div>
+  <div class="band"><div class="ptiles" id="grid-book"></div></div>
+</section>
+
+<!-- ============ TYPE DESIGN (grid) ============ -->
+<section class="page" id="page-type-design" data-route="type-design">
+  <div class="title-band"><h1 class="display" style="color:var(--ink)">Type Design</h1></div>
+  <div class="band"><div class="ptiles two" id="grid-type"></div></div>
+</section>
+
+<!-- ============ PROJECT DETAIL (filled in by script) ============ -->
+<article class="page" id="page-project" data-route="__project"></article>
+
+<!-- ============ ABOUT ============ -->
+<section class="page" id="page-about" data-route="about">
+  <div class="title-band"><h1 class="display" style="color:var(--ink)">About Me</h1></div>
+  <div class="ink-band">
+    <div class="about-body">
+      <div class="about-photo"><img src="assets/about-photo.jpg" alt="Portrait of the designer on a beach"></div>
+      <div>
+        <p>I was born and raised in Reno, Nevada, where I love spending time with my four pigeons, ten chickens, cat, rabbit, and isopods and shooting film! I've been interested in design for nearly a decade and am currently pursuing a BFA in Graphic Design at the University of Nevada, Reno. Along the way, I've been recognized as an eight-time regional Scholastic Art &amp; Writing Award winner, earning one Gold Key and seven Silver Keys for art and design.</p>
+        <p><mark>To me, graphic design is more than visuals; it is a powerful form of storytelling that helps small businesses grow and strengthen their communities.</mark> Watching my dad pour his heart into his businesses, I saw firsthand the dedication it takes to build something from the ground up and the impact small establishments have on their communities. Now, working at Nevada Fine Arts as a Social Media Manager and Sales Associate, I continue to see how important these local businesses are to the people they serve. This has further inspired my career path towards helping the local community through design.</p>
+        <p>A select few of my portfolio pieces explore developing web design and interface systems utilizing current industry standards, including the use of AI coding agents. However, I choose for the vast majority of my work to have no contact with artificial intelligence, out of my belief in the human creative process and my ability to execute the highest quality of design.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="page" id="page-contact" data-route="contact">
+  <div class="title-band">
+    <h1 class="display" style="color:var(--ink)">Contact</h1>
+    <p class="sub">Please Complete the Form Below</p>
+  </div>
+  <div class="ink-band">
+    <form class="contact-form" id="contact-form" novalidate>
+      <fieldset>
+        <legend>Name</legend>
+        <div class="row-2">
+          <div class="field"><label for="first">First Name <span class="req">(required)</span></label><input id="first" name="first" autocomplete="given-name" required></div>
+          <div class="field"><label for="last">Last Name <span class="req">(required)</span></label><input id="last" name="last" autocomplete="family-name" required></div>
+        </div>
+      </fieldset>
+      <div class="field"><label for="email"><span class="lbl-strong">Email</span> <span class="req">(required)</span></label><input id="email" name="email" type="email" autocomplete="email" required></div>
+      <div class="field"><label for="subject"><span class="lbl-strong">Subject</span> <span class="req">(required)</span></label><input id="subject" name="subject" required></div>
+      <div class="field"><label for="message"><span class="lbl-strong">Message</span> <span class="req">(required)</span></label><textarea id="message" name="message" required></textarea></div>
+      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+      <button class="submit" type="submit">SUBMIT</button>
+      <p class="form-note" id="form-note" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+
+</main>
+
+<footer class="footer">© 2026 GJ</footer>
+
+<div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged photo">
+  <img alt="">
+  <button class="x" type="button" aria-label="Close">✕</button>
+  <button class="prev" type="button" aria-label="Previous photo">‹</button>
+  <button class="next" type="button" aria-label="Next photo">›</button>
+  <div class="count" aria-live="polite"></div>
+</div>
+
+<script>if (location.protocol === 'file:' || /[?&]drafts\b/.test(location.search)) document.documentElement.classList.add('drafts');</script>
+<script src="data.js"></script>
+<script>
+(function () {
+  const SITE = window.SITE, IMG = window.IMG;
+  const $ = (s, el = document) => el.querySelector(s);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const src = h => (IMG[h] || [''])[0];
+  const img = (h, alt = '', lazy = true) => `<img src="${src(h)}" alt="${esc(alt)}" width="${(IMG[h]||[])[1]||''}" height="${(IMG[h]||[])[2]||''}"${lazy ? ' loading="lazy"' : ''} decoding="async">`;
+  const SECTION = {
+    design: { route: 'design-branding', name: 'Design & Branding' },
+    book:   { route: 'book-arts',       name: 'Book Arts' },
+    type:   { route: 'type-design',     name: 'Type Design' }
+  };
+  const bySlug = Object.fromEntries(SITE.projects.map(p => [p.slug, p]));
+
+  // ---------- Tiles ----------
+  function tile(p, opts = {}) {
+    const soon = p.layout === 'soon';
+    const href = soon ? null : '#' + p.slug;
+    const pics = (p.tile || []);
+    const area = soon
+      ? '<div class="fit"><span class="soon" aria-hidden="true">Aa Hh</span></div>'
+      : p.specimen ? `<div class="fit"><span class="soon f-haritz">${esc(p.specimen)}</span></div>`
+      : `<div class="fit">${pics.map(h => img(h, pics.length > 1 ? '' : p.title)).join('')}</div>`;
+    const tag = opts.tags && p.cat ? `<span class="tag">${esc(p.cat)}</span>` : '';
+    const tagName = href ? 'a' : 'div';
+    return `<${tagName} class="ptile"${href ? ` href="${href}"` : ''} data-cat="${esc(p.cat || '')}">
+      <div class="area${pics.length > 1 ? ' set' : ''}">${area}</div>
+      <div class="lbl"><span class="ttl">${esc(p.title)}</span>${tag}</div>
+    </${tagName}>`;
+  }
+  $('#grid-design').innerHTML = SITE.projects.filter(p => p.section === 'design').map(p => tile(p, { tags: true })).join('');
+  $('#grid-book').innerHTML   = SITE.projects.filter(p => p.section === 'book').map(p => tile(p)).join('');
+  $('#grid-type').innerHTML   = SITE.projects.filter(p => p.section === 'type').map(p => tile(p)).join('');
+  $('#home-cards').innerHTML  = SITE.home.map(c => {
+    const inner = c.img ? img(c.img, c.title) : c.type ? `<span class="soon f-haritz">${esc(c.type)}</span>` : '<span class="soon" aria-hidden="true">Aa Hh</span>';
+    return `<a class="ptile" href="${c.href}"><div class="area"><div class="fit">${inner}</div></div><div class="lbl"><span class="ttl">${esc(c.title)}</span></div></a>`;
+  }).join('');
+
+  // ---------- Filter ----------
+  document.querySelectorAll('.chip').forEach(chip => chip.addEventListener('click', () => {
+    document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', String(c === chip)));
+    const want = chip.dataset.filter.split(' ');
+    document.querySelectorAll('#grid-design .ptile').forEach(t => {
+      t.hidden = !(want[0] === 'all' || want.includes(t.dataset.cat));
+    });
+  }));
+
+  // ---------- Detail pages ----------
+  const metaHTML = m => m ? `<p class="meta">${esc(m).replace(/^([A-Za-z ]+):/gm, '<b>$1:</b>')}</p>` : '';
+  const descHTML = d => d ? d.split(/\n\n+/).map(t => `<p class="desc">${esc(t)}</p>`).join('') : '';
+  function writeup(p, withText = true) {
+    const sec = SECTION[p.section];
+    const body = withText ? (p.meta || p.desc ? metaHTML(p.meta) + descHTML(p.desc) : '<p class="desc soon-note">Write-up coming soon.</p>') : '';
+    return `<div class="writeup${withText ? ' centered' : ''}">${body}<a class="back" href="#${sec.route}">← Back to ${esc(sec.name)}</a></div>`;
+  }
+  function cells(list, group, cls = '') {
+    const odd = list.length % 2 === 1 && list.length > 1;
+    return `<div class="cells ${cls}">${list.map((h, i) =>
+      `<button type="button" class="cell${odd && i === list.length - 1 && !cls ? ' full' : ''}" data-group="${group}" data-i="${i}" aria-label="Enlarge photo ${i + 1}">${img(h)}</button>`).join('')}</div>`;
+  }
+  function tabbed(id, tabs, render, start = 0) {
+    const t = tabs.map((tb, i) => `<button role="tab" type="button" id="${id}-t${i}" aria-controls="${id}-p" aria-selected="${i === start}" tabindex="${i === start ? 0 : -1}" data-i="${i}">${esc(tb.name || tb[0])}</button>`).join('');
+    return `<div class="tabs" role="tablist" data-tabs="${id}">${t}</div><div class="tabpanel" role="tabpanel" id="${id}-p" aria-labelledby="${id}-t${start}">${render(start)}</div>`;
+  }
+
+  // ---------- Haritz character set ----------
+  const uplus = t => [...t].map(c => 'U+' + c.codePointAt(0).toString(16).toUpperCase().padStart(4, '0')).join(' ');
+  const gcell = (t, name, extra = '') =>
+    `<button type="button" class="gcell f-haritz" data-name="${esc(name)}" data-u="${esc(extra || uplus(t))}"${t.length > 1 ? ' data-wide' : ''} aria-pressed="false" aria-label="${esc(name)}"${extra === 'dlig' ? ' style="font-feature-settings:\'dlig\' 1"' : ''}><span class="gl">${esc(t)}</span>${t.length > 1 ? `<small>${esc(t)}</small>` : ''}</button>`;
+  const glyphGrid = chars => `<div class="hz-grid">${[...chars].map(c => gcell(c, c)).join('')}</div>`;
+  const ligGrids = p => p.ligatures.map(([name, list]) =>
+    `<h3 class="hz-sub">${esc(name)}</h3><div class="hz-grid lig">${list.map(l => gcell(l, l + ' ligature', name.startsWith('Discretionary') ? 'dlig' : 'Ligature')).join('')}</div>`).join('');
+  function glyphPanel(p, i) {
+    const last = p.glyphs.length;   // tabs: each glyph group, then Ligatures
+    let inner = '', text = '';
+    if (i === last) { text = p.text.Ligatures; inner = ligGrids(p); }
+    else {
+      const [name, chars] = p.glyphs[i]; text = p.text[name] || '';
+      inner = glyphGrid(chars);
+    }
+    const first = 'A';
+    // the category's note sits under its characters
+    return `<div class="hz-wrap">
+      <div class="hz-view" aria-live="polite"><div class="g f-haritz"><span class="gl">${first}</span></div><p class="n">A</p><p class="u">U+0041</p></div>
+      <div>${inner}<p class="click-note">Hover over or click a character to see it larger.</p>${text ? `<p class="hz-text hz-note">${esc(text)}</p>` : ''}
+      ${i < last && p.glyphs[i][0] === 'Uppercase' ? `<div class="hz-aa">
+          <figure><div class="g f-haritz" style="font-feature-settings:'aalt' 1"><span class="gl">A</span></div><figcaption>Barred A</figcaption></figure>
+          <figure><div class="g f-haritz"><span class="gl">A</span></div><figcaption>Unbarred A</figcaption></figure></div>` : ''}</div></div>`;
+  }
+  // Center each glyph's ink (not its em box) in its box: Haritz's caps sit high in the font's line box,
+  // so measure the drawn shape with canvas and nudge it to the middle.
+  const glyphCtx = document.createElement('canvas').getContext('2d');
+  function centerGlyphs(root) {
+    root.querySelectorAll('.gl').forEach(s => {
+      s.style.transform = '';
+      const cs = getComputedStyle(s), fs = parseFloat(cs.fontSize);
+      glyphCtx.font = `${cs.fontWeight} ${fs}px Haritz`;
+      const m = glyphCtx.measureText(s.textContent);
+      if (!m.fontBoundingBoxAscent || !s.textContent.trim()) return;
+      const h = s.getBoundingClientRect().height || fs;
+      const base = (h - (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent)) / 2 + m.fontBoundingBoxAscent;
+      const dy = h / 2 - (base - (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2);
+      const dx = m.width / 2 - (m.actualBoundingBoxRight - m.actualBoundingBoxLeft) / 2;
+      s.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
+    });
+  }
+  const centerAllGlyphs = () => document.fonts.load('40px Haritz').then(() => centerGlyphs(document));
+  window.addEventListener('resize', () => { clearTimeout(centerAllGlyphs.t); centerAllGlyphs.t = setTimeout(centerAllGlyphs, 120); });
+  function showGlyph(b) {
+    const wrap = b.closest('.hz-wrap'); if (!wrap) return;
+    const v = $('.hz-view', wrap), g = $('.g', v);
+    g.innerHTML = `<span class="gl">${esc($('.gl', b).textContent)}</span>`; g.classList.toggle('wide', b.hasAttribute('data-wide'));
+    g.style.fontFeatureSettings = b.dataset.u === 'dlig' ? "'dlig' 1" : '';
+    centerGlyphs(g);
+    $('.n', v).textContent = b.dataset.name; $('.u', v).textContent = b.dataset.u === 'dlig' ? 'Discretionary ligature' : b.dataset.u;
+  }
+  document.addEventListener('pointerover', e => { const b = e.target.closest('.gcell'); if (b) showGlyph(b); });
+  document.addEventListener('focusin', e => { const b = e.target.closest('.gcell'); if (b) showGlyph(b); });
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.gcell'); if (!b) return;
+    document.querySelectorAll('.gcell[aria-pressed="true"]').forEach(x => x.setAttribute('aria-pressed', 'false'));
+    b.setAttribute('aria-pressed', 'true'); showGlyph(b);
+  });
+
+  const groups = {};   // lightbox photo sets for the current page
+  function renderProject(p) {
+    const sec = SECTION[p.section];
+    for (const k in groups) delete groups[k];
+    let body = '';
+    if (p.layout === 'row') {
+      groups.row = p.photos.map(s => s.split(':')[0]);
+      body = `<div class="gallery">
+        <div class="photos" tabindex="0" aria-label="${esc(p.title)} photos (scrolls sideways)">${p.photos.map((s, i) => {
+          const [h, ht] = s.split(':'); const n = +ht;
+          if (n >= 600) return `<button type="button" class="photo" data-group="row" data-i="${i}" aria-label="Enlarge photo ${i + 1}">${img(h, '', i > 2)}</button>`;
+          const pad = (600 - n) / 2 / 600 * 100; // padding as a share of the row height
+          const w = IMG[h] ? IMG[h][1] / IMG[h][2] : 1;
+          return `<button type="button" class="photo panel" data-group="row" data-i="${i}" aria-label="Enlarge photo ${i + 1}" style="padding:calc(var(--rowh) * ${pad / 100}) calc(var(--rowh) * ${Math.min(pad, 15) / 100});aspect-ratio:auto">${img(h, '', i > 2).replace('<img', `<img style="height:100%;aspect-ratio:${w}"`)}</button>`;
+        }).join('')}</div>
+        <div class="row-ctrls"><span class="hint">Scroll for more photos →</span>
+          <button type="button" data-dir="-1" aria-label="Scroll photos left">‹</button>
+          <button type="button" data-dir="1" aria-label="Scroll photos right">›</button></div>
+      </div>` + writeup(p);
+    } else if (p.layout === 'tabs') {
+      groups.hero = [p.hero];
+      p.tabs.forEach((tb, i) => groups['tab' + i] = tb.photos);
+      body = `<button type="button" class="hero-img" data-group="hero" data-i="0" aria-label="Enlarge photo">${img(p.hero, p.title, false)}</button>
+        ${p.meta || p.desc ? `<div class="writeup" style="margin-top:40px">${metaHTML(p.meta)}${descHTML(p.desc)}</div>` : ''}
+        <div style="margin-top:48px">${tabbed('tb', p.tabs, i => {
+          const tb = p.tabs[i];
+          return `${tb.meta || tb.desc ? `<h3>${esc(tb.name)}</h3>${metaHTML(tb.meta)}${descHTML(tb.desc)}` : ''}${cells(tb.photos, 'tab' + i)}<p class="click-note">Click a photo to view it larger.</p>`;
+        })}</div>` + writeup(p, false);
+    } else if (p.layout === 'chapters') {
+      groups.hero = [p.cover];
+      p.chapters.forEach((c, i) => groups['ch' + i] = c[1]);
+      body = `<button type="button" class="hero-img wide" data-group="hero" data-i="0" aria-label="Enlarge cover">${img(p.cover, p.title, false)}</button>
+        <div class="writeup" style="margin-top:40px"><p class="kicker" style="text-align:left;color:var(--cream)">${esc(p.kicker)}</p>${p.meta || p.desc ? metaHTML(p.meta) + descHTML(p.desc) : '<p class="desc soon-note">Write-up coming soon.</p>'}</div>
+        <h2 class="sec-h">Inside the guide</h2>
+        ${tabbed('ch', p.chapters, i => cells(p.chapters[i][1], 'ch' + i, 'spreads') + '<p class="click-note">Click a spread to view it larger.</p>', p.startChapter || 0)}
+        <h2 class="sec-h">Flip through the whole guide</h2>
+        <div class="ss" id="guide-ss"></div>` + writeup(p, false);
+    } else if (p.layout === 'book') {
+      groups.hero = p.heroes; groups.pages = p.pages;
+      body = `<div class="hero-pair">${p.heroes.map((h, i) => `<button type="button" class="hero-img" data-group="hero" data-i="${i}" aria-label="Enlarge photo ${i + 1}">${img(h, '', false)}</button>`).join('')}</div>
+        <div class="writeup" style="margin-top:40px">${metaHTML(p.meta)}${descHTML(p.desc)}</div>
+        <h2 class="sec-h">Inside the book</h2>
+        <div class="cells pages">${p.pages.map((h, i) => `<button type="button" class="cell${i >= 3 ? ' half' : ''}" data-group="pages" data-i="${i}" aria-label="Enlarge page ${i + 1}">${img(h)}</button>`).join('')}</div>
+        <p class="click-note">Click a page to view it larger.</p>` + writeup(p, false);
+    } else if (p.layout === 'typeface') {
+      // Character set tabs: one category at a time, Uppercase first (the zine pages above show everything together)
+      const tabs = [...p.glyphs.map(g => ({ name: g[0] })), { name: 'Ligatures' }];
+      // Sideways photo row, same look and controls as the other project pages
+      const row = (list, g, label) => {
+        if (!list || !list.length) return '';
+        const real = list.filter(Boolean); groups[g] = real;   // "" = empty spot saved for a photo to be added later
+        let n = 0;
+        return `<div class="gallery"><div class="photos" tabindex="0" aria-label="${esc(label)} photos (scrolls sideways)">${list.map(h => h
+          ? `<button type="button" class="photo" data-group="${g}" data-i="${n}" aria-label="Enlarge ${esc(label)} photo ${++n}">${img(h, '', n > 3)}</button>`
+          : `<div class="photo hz-blank" aria-hidden="true"></div>`).join('')}</div>
+          <div class="row-ctrls"><span class="hint">Scroll for more photos →</span>
+            <button type="button" data-dir="-1" aria-label="Scroll photos left">‹</button>
+            <button type="button" data-dir="1" aria-label="Scroll photos right">›</button></div></div>`;
+      };
+      const shot = (list, g) => { groups[g] = list; return `<button type="button" class="hz-shot" data-group="${g}" data-i="0" aria-label="Enlarge photo">${img(list[0])}</button>`; };
+      if (p.zinePages) groups.zine = p.zinePages;
+      body = `${p.zinePages ? `<div class="hz-zpages">${p.zinePages.map((h, i) =>
+          `<button type="button" class="zp" data-group="zine" data-i="${i}" aria-label="Enlarge zine page ${i === 0 ? '03' : '05'}">${img(h, 'Haritz zine page')}</button>`).join('')}</div>
+          <p class="click-note">Pages from the Haritz zine. Click a page to view it larger.</p>` : ''}
+        <h2 class="sec-h">The Character Set</h2>
+        ${tabbed('gl', tabs, i => glyphPanel(p, i))}
+        <h2 class="sec-h">Characteristics</h2>
+        <p class="hz-text" style="margin-bottom:56px">${esc(p.text.Characteristics)}</p>
+        <div class="hz-traits"><div><h3 class="hz-sub">Design Choices</h3><ol>${p.traits.map(t => `<li>${esc(t)}</li>`).join('')}</ol></div>
+          ${p.italicText ? `<div><h3 class="hz-sub">An Italic</h3><p class="hz-text">${esc(p.italicText)}</p></div>` : ''}</div>
+        ${p.posterImg ? (() => {
+          // columns sized by aspect ratio so both images share one height: tops and bottoms line up
+          const ar = k => IMG[k] ? IMG[k][1] / IMG[k][2] : 1, imgs = [p.posterImg, p.earlyImg].filter(Boolean);
+          return `<div class="hz-pair" style="grid-template-columns:${imgs.map(k => `minmax(0,${ar(k).toFixed(3)}fr)`).join(' ')}">
+            ${shot([p.posterImg], 'poster')}${p.earlyImg ? shot([p.earlyImg], 'early') : ''}</div>
+            ${p.earlyCaption ? `<p class="click-note">Left: the final characteristics page. Right: ${esc(p.earlyCaption.replace(/^An early sketch/, 'an early sketch'))}</p>` : ''}`;
+        })() : ''}
+        ${p.status ? `<p class="hz-status">${esc(p.status)}</p>` : ''}
+        ${p.meta || p.desc ? `<div class="writeup centered" style="margin-top:40px">${metaHTML(p.meta)}${descHTML(p.desc)}</div>` : ''}
+        ${p.inspiration ? `<h2 class="sec-h">Inspiration</h2>
+          <div class="hz-block">${p.inspiration.map(t => `<p>${esc(t)}</p>`).join('')}${row(p.inspirationPhotos, 'insp', 'Inspiration')}</div>` : ''}
+        ${p.interviews ? `<h2 class="sec-h">Interviews</h2>
+          <div class="hz-quotes">${p.interviews.map(q => `<figure class="hz-quote"><blockquote>“${esc(q.quote)}”</blockquote>
+            <figcaption><b>${esc(q.name)}</b>${q.about ? `<span>${esc(q.about)}</span>` : ''}</figcaption></figure>`).join('')}</div>` : ''}
+        ${p.process ? `<h2 class="sec-h">Process</h2>${p.processIntro ? `<p class="hz-text">${esc(p.processIntro)}</p>` : ''}
+          ${p.process.map((st, i) => `<div class="hz-block"><h3>${esc(st.name)}</h3>${st.text ? `<p>${esc(st.text)}</p>` : ''}
+            ${row(st.photos, 'st' + i, st.name)}</div>`).join('')}` : ''}
+        ${p.feedback ? `<h2 class="sec-h">User Testing</h2>${p.feedbackIntro ? `<p class="hz-text">${esc(p.feedbackIntro)}</p>` : ''}
+          <div class="hz-fb">${p.feedback.map(f => `<h3>${esc(f.q)}</h3><div class="hz-quotes">${f.a.map(([n, t]) =>
+            `<figure class="hz-quote"><p>${esc(t)}</p><figcaption><b>${esc(n)}</b></figcaption></figure>`).join('')}</div>`).join('')}</div>
+          ${p.feedbackTakeaway ? `<p class="hz-text" style="margin-top:22px">${esc(p.feedbackTakeaway)}</p>` : ''}` : ''}` + writeup(p, false);
+    }
+    const page = $('#page-project');
+    page.innerHTML = `<div class="title-band${p.specimen ? ' hz-title' : ''}"><p class="kicker"><a href="#${sec.route}">${esc(sec.name)}</a></p><h1 class="display${p.specimen ? ' f-haritz' : ''}" style="color:${p.specimen ? 'var(--hz-green)' : 'var(--ink)'}"${p.specimen ? ` aria-label="${esc(p.title)}"` : ''}>${esc(p.specimen || p.title)}</h1>${p.tagline ? `<p class="hz-tag f-haritz">${esc(p.tagline)}</p>` : ''}</div><div class="band">${body}</div>`;
+    document.title = p.title + ' — GJ Portfolio';
+    wireRow(page);
+    if (p.layout === 'typeface') centerAllGlyphs();
+    const gss = $('#guide-ss', page);
+    if (gss) mountSS(gss, { kind: 'spread', label: p.title + ' spreads', list:
+      [[IMG[p.cover][0], 'Cover']].concat(...p.chapters.map(([name, list]) => list.map((h, k) => [IMG[h][0], list.length > 1 ? `${name} · ${k + 1} of ${list.length}` : name]))) });
+  }
+
+  function wireRow(page) {
+    page.querySelectorAll('.gallery').forEach(wireOne);
+  }
+  function wireOne(gal) {
+    const row = $('.photos', gal); if (!row) return;
+    const ctrls = $('.row-ctrls', gal);
+    const [prev, next] = ctrls.querySelectorAll('button');
+    const update = () => {
+      const over = row.scrollWidth > row.clientWidth + 4;
+      ctrls.style.visibility = over ? 'visible' : 'hidden';
+      prev.disabled = row.scrollLeft < 4;
+      next.disabled = row.scrollLeft + row.clientWidth >= row.scrollWidth - 4;
+    };
+    row.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    row.querySelectorAll('img').forEach(i => i.addEventListener('load', update));
+    ctrls.querySelectorAll('button').forEach(b => b.addEventListener('click', () => row.scrollBy({ left: row.clientWidth * 0.8 * +b.dataset.dir, behavior: 'smooth' })));
+    update();
+  }
+
+  // Tabs (event delegation so re-rendered panels keep working)
+  document.addEventListener('click', e => {
+    const t = e.target.closest('[role="tab"]'); if (!t) return;
+    selectTab(t);
+  });
+  document.addEventListener('keydown', e => {
+    const t = e.target.closest('[role="tab"]'); if (!t || !['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+    const all = [...t.parentElement.children]; const i = all.indexOf(t) + (e.key === 'ArrowRight' ? 1 : -1);
+    const n = all[(i + all.length) % all.length]; n.focus(); selectTab(n);
+  });
+  function selectTab(t) {
+    const list = t.parentElement, id = list.dataset.tabs, i = +t.dataset.i;
+    [...list.children].forEach(b => { const on = b === t; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
+    const p = bySlug[current]; const panel = document.getElementById(id + '-p');
+    panel.setAttribute('aria-labelledby', t.id);
+    if (id === 'gl') {
+      panel.innerHTML = glyphPanel(p, i); centerAllGlyphs();
+    } else if (id === 'tb') {
+      const tb = p.tabs[i];
+      panel.innerHTML = `${tb.meta || tb.desc ? `<h3>${esc(tb.name)}</h3>${metaHTML(tb.meta)}${descHTML(tb.desc)}` : ''}${cells(tb.photos, 'tab' + i)}<p class="click-note">Click a photo to view it larger.</p>`;
+    } else {
+      panel.innerHTML = cells(p.chapters[i][1], 'ch' + i, 'spreads') + '<p class="click-note">Click a spread to view it larger.</p>';
+    }
+  }
+
+  // ---------- Lightbox ----------
+  const lb = $('#lightbox'), lbImg = $('img', lb), lbCount = $('.count', lb);
+  let lbSet = [], lbI = 0, lastFocus = null;
+  function lbShow(i) {
+    lbI = (i + lbSet.length) % lbSet.length;
+    lbImg.src = src(lbSet[lbI]);
+    lbCount.textContent = lbSet.length > 1 ? `${lbI + 1} / ${lbSet.length}` : '';
+    $('.prev', lb).hidden = $('.next', lb).hidden = lbSet.length < 2;
+  }
+  function lbOpen(set, i) { lastFocus = document.activeElement; lbSet = set; lb.classList.add('open'); document.body.style.overflow = 'hidden'; lbShow(i); $('.x', lb).focus(); }
+  function lbClose() { lb.classList.remove('open'); document.body.style.overflow = ''; lbImg.removeAttribute('src'); if (lastFocus) lastFocus.focus(); }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-group]'); if (!b || !groups[b.dataset.group]) return;
+    lbOpen(groups[b.dataset.group], +b.dataset.i);
+  });
+  $('.x', lb).addEventListener('click', lbClose);
+  $('.prev', lb).addEventListener('click', () => lbShow(lbI - 1));
+  $('.next', lb).addEventListener('click', () => lbShow(lbI + 1));
+  lb.addEventListener('click', e => { if (e.target === lb) lbClose(); });
+  document.addEventListener('keydown', e => {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') { e.stopPropagation(); lbClose(); }
+    else if (e.key === 'ArrowLeft') lbShow(lbI - 1);
+    else if (e.key === 'ArrowRight') lbShow(lbI + 1);
+    else if (e.key === 'Tab') { // keep focus inside the lightbox
+      const f = [...lb.querySelectorAll('button')].filter(b => !b.hidden);
+      const k = f.indexOf(document.activeElement);
+      e.preventDefault(); f[(k + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+    }
+  }, true);
+
+  // ---------- Final Product slideshows ----------
+  // One line per screen, shown under the slideshow caption (walkthrough, in the order Charlie meets them)
+  const PROSODY_DESC = [
+      "The first thing Charlie sees: the Prosody logo, calm and uncluttered.",
+      "Home gathers every section in one place with large, easy-to-tap buttons.",
+      "His profile holds his interests, which unlock connecting with friends.",
+      "The audio journal is where he reflects on his day out loud.",
+      "Recording an entry: he talks through what happened in his own words.",
+      "He can pause at any time and pick back up when he's ready.",
+      "Meet Prosody starts by explaining that the earpiece listens continuously.",
+      "Moments of rising tension are saved automatically for later.",
+      "He stays in control with a manual override.",
+      "Saved moments flow straight into his journal.",
+      "The earpiece is connected and ready to listen.",
+      "Emotional insights show him the highlights from his day.",
+      "Vocal practice begins: listen to a voice sample.",
+      "Then pick the emotion he thinks he heard.",
+      "The sample plays while he decides.",
+      "A correct answer gets clear, encouraging feedback.",
+      "A wrong answer gets a gentle “not quite” instead of a penalty.",
+      "When a round ends, he can keep practicing.",
+      "Anger practice introduces the stages of escalating anger.",
+      "Stage 1: annoyance, the earliest and quietest sign.",
+      "Stage 2: irritation, when the tone starts to sharpen.",
+      "Stage 3: anger, when the voice is clearly raised.",
+      "Stage 4: fury, the point where a situation may be unsafe.",
+      "Now it's his turn to sort voices into each stage.",
+      "The answers show how he did and what he missed.",
+      "Therapy lists therapists he can reach out to.",
+      "A reserved consultation confirms his appointment.",
+      "Friends lists his chats with people who share his interests.",
+      "A conversation with Jesse.",
+      "A conversation with Allie.",
+      "A conversation with Zach."
+  ];
+  const CORVID_DESC = [
+    "Anne sees her paycheck coming, her $2,000 monthly savings goal, and where the rest of her income goes.",
+    "Her checking, savings, card and investment balances sit side by side, with recent transactions on the right.",
+    "Corvid tells her she is on track toward $30,000 by November 2027, with her progress and the math behind it.",
+    "She sets up the move: $2,000 a month from checking into savings until her goal is reached.",
+    "She logs tonight's cash tips, sees how this week compares, and confirms once she deposits them at the ATM."
+  ];
+  const SLIDES = {
+    prosody: { kind: 'phone', label: 'Prosody app screens', list: [
+      'Opening screen', 'Home', 'Profile', 'Audio journal', 'Audio journal · recording', 'Audio journal · paused',
+      'Meet Prosody 1 · Continuous monitoring', 'Meet Prosody 2 · Automatic saving', 'Meet Prosody 3 · Manual override', 'Meet Prosody 4 · Journal integration',
+      'Prosody connected', 'Review emotional insights',
+      'Vocal practice 1 · Listen', 'Vocal practice 2 · Pick an emotion', 'Vocal practice 2 · Listening', 'Vocal practice 3 · Correct', 'Vocal practice 3 · Not quite',
+      'Want more practice?', 'Anger practice · Intro', 'Anger stage 1 · Annoyance', 'Anger stage 2 · Irritation', 'Anger stage 3 · Anger', 'Anger stage 4 · Fury',
+      'Anger practice · Your turn', 'Anger practice · Answers',
+      'Therapy · Therapist list', 'Therapy · Consultation reserved', 'Friends · Chat list', 'Friends · Jesse', 'Friends · Allie', 'Friends · Zach'
+    ].map((c, i) => [`assets/screens/prosody-screen-${String(i + 1).padStart(2, '0')}.png`, c, PROSODY_DESC[i]]) },
+    corvid: { kind: 'desktop', label: 'Corvid Capital screens', dots: true, list: [
+      'Dashboard', 'Accounts', 'Your Goal', 'The Move', 'Tip Jar'
+    ].map((c, i) => [`assets/screens/corvid-screen-0${i + 1}.png`, `0${i + 1} · ${c}`, CORVID_DESC[i]]) }
+  };
+  document.querySelectorAll('[data-ss]').forEach(root => { if (SLIDES[root.dataset.ss]) mountSS(root, SLIDES[root.dataset.ss]); });
+  function mountSS(root, d) {
+    let i = 0;
+    root.tabIndex = 0;
+    root.setAttribute('role', 'region');
+    root.setAttribute('aria-roledescription', 'slideshow');
+    root.setAttribute('aria-label', d.label);
+    root.innerHTML = `<div class="ss-stage"><div class="ss-frame ${d.kind}"><img alt=""></div></div>
+      <div class="ss-bar"><button type="button" class="prev" aria-label="Previous screen">‹</button>
+      <p class="ss-cap" aria-live="polite"></p>
+      <button type="button" class="next" aria-label="Next screen">›</button></div>
+      ${d.list[0][2] ? '<p class="ss-desc" aria-live="polite"></p>' : ''}
+      ${d.dots ? `<div class="ss-dots">${d.list.map((s, k) => `<button type="button" aria-label="Show ${esc(s[1])}" data-k="${k}"></button>`).join('')}</div>` : ''}
+      ${d.kind === 'phone' ? '<p class="ss-hint">Taller screens scroll inside the phone.</p>' : ''}`;
+    const frame = $('.ss-frame', root), im = $('img', root), cap = $('.ss-cap', root);
+    const go = k => {
+      i = (k + d.list.length) % d.list.length;
+      im.src = d.list[i][0]; im.alt = d.list[i][1];
+      cap.innerHTML = `<span class="n">${i + 1} / ${d.list.length}</span>${esc(d.list[i][1])}`;
+      const ds = $('.ss-desc', root); if (ds) ds.textContent = d.list[i][2] || '';
+      frame.scrollTop = 0;
+      root.querySelectorAll('.ss-dots button').forEach((b, k2) => b.setAttribute('aria-current', String(k2 === i)));
+      const nx = new Image(); nx.src = d.list[(i + 1) % d.list.length][0]; // preload the next one
+    };
+    $('.prev', root).addEventListener('click', () => go(i - 1));
+    $('.next', root).addEventListener('click', () => go(i + 1));
+    root.querySelectorAll('.ss-dots button').forEach(b => b.addEventListener('click', () => go(+b.dataset.k)));
+    frame.addEventListener('click', () => go(i + 1));
+    frame.style.cursor = 'pointer';
+    root.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(i + 1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); go(i - 1); }
+    });
+    go(0);
+  }
+
+  // ---------- Router ----------
+  const pages = [...document.querySelectorAll('.page')];
+  const navLinks = [...document.querySelectorAll('.nav a')];
+  const workBtn = document.getElementById('work-btn');
+  const workLi = workBtn.parentElement;
+  let current = null;
+  function show() {
+    let route = (location.hash || '#home').slice(1);
+    const proj = bySlug[route] && bySlug[route].layout !== 'soon' ? bySlug[route] : null;
+    if (proj) { current = route; renderProject(proj); }
+    else document.title = 'GJ Portfolio';
+    const target = proj ? '__project' : route;
+    let found = false;
+    pages.forEach(p => { const on = p.dataset.route === target; p.classList.toggle('active', on); if (on) found = true; });
+    if (!found) pages.find(p => p.dataset.route === 'home').classList.add('active');
+    const navRoute = proj ? SECTION[proj.section].route : route;
+    navLinks.forEach(a => { if (a.getAttribute('href') === '#' + navRoute) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    closeMenu();
+    if (lb.classList.contains('open')) lbClose();
+    window.scrollTo(0, 0);
+  }
+  function closeMenu() { workLi.classList.remove('open'); workBtn.setAttribute('aria-expanded', 'false'); }
+  workBtn.addEventListener('click', () => {
+    const open = !workLi.classList.contains('open');
+    workLi.classList.toggle('open', open);
+    workBtn.setAttribute('aria-expanded', String(open));
+  });
+  document.addEventListener('click', e => { if (!workLi.contains(e.target)) closeMenu(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && workLi.classList.contains('open')) { closeMenu(); workBtn.focus(); } });
+  window.addEventListener('hashchange', show);
+  show();
+
+  // ---------- Contact form (no backend yet) ----------
+  // Contact form: messages are delivered by Formspree (formspree.io). Paste your form's ID (the part after /f/) here.
+  const FORM_ID = 'xvkrgjyj';
+  const form = document.getElementById('contact-form');
+  const note = document.getElementById('form-note');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    if (!form.checkValidity()) {
+      note.textContent = 'Please fill in every required field with a valid email.';
+      form.querySelector(':invalid').focus();
+      return;
+    }
+    if (!FORM_ID) { note.textContent = 'The contact form is not connected yet. Please try again later.'; return; }
+    const btn = form.querySelector('.submit');
+    const data = new FormData(form);
+    data.append('_subject', 'Portfolio message: ' + form.subject.value);
+    btn.disabled = true; note.textContent = 'Sending…';
+    fetch('https://formspree.io/f/' + FORM_ID, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
+      .then(r => {
+        if (!r.ok) throw new Error();
+        note.textContent = 'Thanks! Your message has been sent.';
+        form.reset();
+      })
+      .catch(() => { note.textContent = 'Sorry, your message could not be sent. Please try again in a moment.'; })
+      .finally(() => { btn.disabled = false; });
+  });
+})();
+</script>
+</body>
+</html>
