@@ -674,6 +674,7 @@
   .hc-leaf.go1 > i::after { opacity: 1; }
   .hc-leaf.go2 > i::after { opacity: 0; }
   .ptile .area .soon.f-haritz.hc-hz { transition: color 3s ease; }
+  .cs-card .thumb.hc-thumb .hc-desk { width: 100%; }
   @media (prefers-reduced-motion: reduce) { .hc-leaf, .hc-leaf > i::after, .ptile .area .soon.f-haritz.hc-hz { transition: none; } }
 
 
@@ -703,11 +704,19 @@
 
 
   /* Haritz: project details as the same info row the case studies use, on the navy band */
-  .p2-meta.hz-meta { margin-top: 48px; border-color: var(--cream); }
+  .p2-meta.hz-meta { margin-top: 48px; border-color: var(--cream); grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); }
+  .tabpanel .p2-meta.hz-meta { margin: 8px 0 24px; max-width: none; }
+  /* Even spacing: each column is as wide as its text (long lists wrap), and the leftover space
+     is shared equally between them, so every gap is the same */
+  @media (min-width: 901px) {
+    .p2-meta.hz-meta { display: flex; justify-content: space-between; column-gap: 40px; padding: 0 18px; }
+    .p2-meta.hz-meta > div { flex: 0 1 auto; max-width: 30%; padding: 16px 0; box-sizing: content-box; }
+    .p2-meta.hz-meta > div + div { border-left: 0; }
+  }
   .hz-meta > div + div { border-left-color: rgba(255, 245, 224, .4); }
   .hz-meta dt { color: #b9bde0; }
   .hz-meta dd { color: var(--cream); }
-  @media (max-width: 900px) { .hz-meta > div:nth-child(n+3) { border-top-color: rgba(255, 245, 224, .25); } }
+  @media (max-width: 900px) { .p2-meta.hz-meta { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .hz-meta > div:nth-child(n+3) { border-top-color: rgba(255, 245, 224, .25); } .hz-meta > div:nth-child(odd) { border-left: 0; } .hz-meta > div:nth-child(even) { border-left: 1px solid rgba(255, 245, 224, .4); } }
 
 
   /* Case Studies cards: animated thumbnails, laid out like the homepage tiles */
@@ -961,7 +970,7 @@
   }
   @media (max-width: 760px) {
     .ptiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .cells, .hero-pair { grid-template-columns: 1fr; }
+    .cells, .hero-pair { grid-template-columns: minmax(0, 1fr); }
     .cell.full { aspect-ratio: 668 / 460; }
     .cells.pages { grid-template-columns: 1fr 1fr; }
     .cells.pages .cell, .cells.pages .cell.half { grid-column: span 1; height: 220px; padding: 20px; }
@@ -1556,12 +1565,28 @@
   }));
 
   // ---------- Detail pages ----------
-  const metaHTML = m => m ? `<p class="meta">${esc(m).replace(/^([A-Za-z ]+):/gm, '<b>$1:</b>')}</p>` : '';
+  // Project details ("Medium: …\nYear: …") as the same info row the case studies and Haritz use.
+  // The instructor sits under the course; sizes listed side by side ("Closed: …  Open: …") go on separate lines.
+  function metaHTML(m) {
+    if (!m) return '';
+    const rows = [];
+    m.split('\n').forEach(line => {
+      const k = line.match(/^([A-Za-z ]+):\s*(.*)$/);
+      if (k) rows.push([k[1].trim(), k[2].trim()]);
+      else if (line.trim() && rows.length) rows[rows.length - 1][1] += '  ' + line.trim();
+    });
+    const ins = rows.findIndex(r => /^instructor$/i.test(r[0])), crs = rows.findIndex(r => /^course$/i.test(r[0]));
+    let extra = {};
+    if (ins > -1 && crs > -1) { extra[crs] = 'Instructor: ' + rows[ins][1]; rows.splice(ins, 1); }
+    return metaRow(rows.map((r, i) => [r[0], r[1], extra[i]]));
+  }
+  const metaRow = facts => facts.length ? `<dl class="p2-meta hz-meta" style="--n:${Math.min(facts.length, 5)}">${facts.map(f =>
+    `<div><dt>${esc(f[0])}</dt><dd>${f[1].split(/\s{2,}/).map(esc).join('<br>')}${f[2] ? `<br><small>${esc(f[2])}</small>` : ''}</dd></div>`).join('')}</dl>` : '';
   const descHTML = d => d ? d.split(/\n\n+/).map(t => `<p class="desc">${esc(t)}</p>`).join('') : '';
   function writeup(p, withText = true) {
     const sec = SECTION[p.section];
-    const body = withText ? (p.meta || p.desc ? metaHTML(p.meta) + descHTML(p.desc) : '<p class="desc soon-note">Write-up coming soon.</p>') : '';
-    return `<div class="writeup${withText ? ' centered' : ''}">${body}<a class="back" href="#${sec.route}">← Back to ${esc(sec.name)}</a></div>`;
+    const body = withText ? (p.meta || p.desc ? descHTML(p.desc) : '<p class="desc soon-note">Write-up coming soon.</p>') : '';
+    return `${withText ? metaHTML(p.meta) : ''}<div class="writeup${withText ? ' centered' : ''}">${body}<a class="back" href="#${sec.route}">← Back to ${esc(sec.name)}</a></div>`;
   }
   function cells(list, group, cls = '') {
     const odd = list.length % 2 === 1 && list.length > 1;
@@ -1655,7 +1680,7 @@
       groups.hero = [p.hero];
       p.tabs.forEach((tb, i) => groups['tab' + i] = tb.photos);
       body = `<button type="button" class="hero-img" data-group="hero" data-i="0" aria-label="Enlarge photo">${img(p.hero, p.title, false)}</button>
-        ${p.meta || p.desc ? `<div class="writeup" style="margin-top:40px">${metaHTML(p.meta)}${descHTML(p.desc)}</div>` : ''}
+        ${metaHTML(p.meta)}${p.desc ? `<div class="writeup" style="margin-top:32px">${descHTML(p.desc)}</div>` : ''}
         <div style="margin-top:48px">${tabbed('tb', p.tabs, i => {
           const tb = p.tabs[i];
           return `${tb.meta || tb.desc ? `<h3>${esc(tb.name)}</h3>${metaHTML(tb.meta)}${descHTML(tb.desc)}` : ''}${cells(tb.photos, 'tab' + i)}<p class="click-note">Click a photo to view it larger.</p>`;
@@ -1664,7 +1689,7 @@
       groups.hero = [p.cover];
       p.chapters.forEach((c, i) => groups['ch' + i] = c[1]);
       body = `<button type="button" class="hero-img wide" data-group="hero" data-i="0" aria-label="Enlarge cover">${img(p.cover, p.title, false)}</button>
-        <div class="writeup" style="margin-top:40px"><p class="kicker" style="text-align:left;color:var(--cream)">${esc(p.kicker)}</p>${p.meta || p.desc ? metaHTML(p.meta) + descHTML(p.desc) : '<p class="desc soon-note">Write-up coming soon.</p>'}</div>
+        ${metaHTML(p.meta)}<div class="writeup" style="margin-top:32px"><p class="kicker" style="text-align:left;color:var(--cream)">${esc(p.kicker)}</p>${p.desc ? descHTML(p.desc) : (p.meta ? '' : '<p class="desc soon-note">Write-up coming soon.</p>')}</div>
         <h2 class="sec-h">Inside the guide</h2>
         ${tabbed('ch', p.chapters, i => cells(p.chapters[i][1], 'ch' + i, 'spreads') + '<p class="click-note">Click a spread to view it larger.</p>', p.startChapter || 0)}
         <h2 class="sec-h">Flip through the whole guide</h2>
@@ -1672,7 +1697,7 @@
     } else if (p.layout === 'book') {
       groups.hero = p.heroes; groups.pages = p.pages;
       body = `<div class="hero-pair">${p.heroes.map((h, i) => `<button type="button" class="hero-img" data-group="hero" data-i="${i}" aria-label="Enlarge photo ${i + 1}">${img(h, '', false)}</button>`).join('')}</div>
-        <div class="writeup" style="margin-top:40px">${metaHTML(p.meta)}${descHTML(p.desc)}</div>
+        ${metaHTML(p.meta)}<div class="writeup" style="margin-top:32px">${descHTML(p.desc)}</div>
         <h2 class="sec-h">Inside the book</h2>
         <div class="cells pages">${p.pages.map((h, i) => `<button type="button" class="cell${i >= 3 ? ' half' : ''}" data-group="pages" data-i="${i}" aria-label="Enlarge page ${i + 1}">${img(h)}</button>`).join('')}</div>
         <p class="click-note">Click a page to view it larger.</p>` + writeup(p, false);
@@ -1716,7 +1741,7 @@
             ${p.earlyCaption ? `<p class="click-note">Left: the final characteristics page. Right: ${esc(p.earlyCaption.replace(/^An early sketch/, 'an early sketch'))}</p>` : ''}`;
         })() : ''}
         ${p.status ? `<p class="hz-status">${esc(p.status)}</p>` : ''}
-        ${p.facts ? `<dl class="p2-meta hz-meta">${p.facts.map(f => `<div><dt>${esc(f[0])}</dt><dd>${esc(f[1])}${f[2] ? `<br><small>${esc(f[2])}</small>` : ''}</dd></div>`).join('')}</dl>` : ''}
+        ${p.facts ? metaRow(p.facts) : ''}
         ${p.meta || p.desc ? `<div class="writeup centered" style="margin-top:40px">${metaHTML(p.meta)}${descHTML(p.desc)}</div>` : ''}
         ${p.inspiration ? `<h2 class="sec-h">Inspiration</h2>
           <div class="hz-block">${p.inspiration.map(t => `<p>${esc(t)}</p>`).join('')}${row(p.inspirationPhotos, 'insp', 'Inspiration')}</div>` : ''}
@@ -1950,10 +1975,7 @@
   // ---------- Home tiles: one tile changes every few seconds, very slowly ----------
   // Prosody's phones and Corvid's dashboard click through their screens, the Miller booklet turns a page, and Haritz shifts through its zine and letterpress colors.
   (function homeCycle() {
-    const cards = [...document.querySelectorAll('#home-cards .ptile')];
-    const byHref = h => cards.find(c => c.getAttribute('href') === h);
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;   // reduced motion: same thumbnails, they just don't change
-    const steps = [];
     const load = url => new Promise(r => { const im = new Image(); im.onload = im.onerror = () => r(im); im.src = url; });
     function slideIn(frame, url) {
       const old = frame.lastElementChild;
@@ -1966,64 +1988,85 @@
       });
     }
     const pScreen = n => SLIDES.prosody.list[n - 1][0];
-    const pc = byHref('#prosody');
-    if (pc) {
+    // Each animation builds itself inside a container and returns the function that moves it one step
+    function phones(el) {
       const slots = [[2, 4, 26, 28, 3], [13, 14, 16, 18, 12], [19, 20, 21, 22, 23, 24]], at = slots.map(() => 0);
-      const fit = $('.fit', pc); fit.classList.add('hc-phones');
-      fit.innerHTML = slots.map(sl => `<div class="hc-frame hc-phone"><img src="${pScreen(sl[0])}" alt=""></div>`).join('');
+      el.classList.add('hc-phones');
+      el.innerHTML = slots.map(sl => `<div class="hc-frame hc-phone"><img src="${pScreen(sl[0])}" alt=""></div>`).join('');
       let k = 0;
-      steps.push(() => { const i = k++ % slots.length; at[i] = (at[i] + 1) % slots[i].length; slideIn(fit.children[i], pScreen(slots[i][at[i]])); });
+      return () => { const i = k++ % slots.length; at[i] = (at[i] + 1) % slots[i].length; slideIn(el.children[i], pScreen(slots[i][at[i]])); };
     }
-    const cc = byHref('#corvid-capital');
-    if (cc) {
+    function desk(el) {
       const list = SLIDES.corvid.list.map(s => s[0]); let i = 0;
-      const fit = $('.fit', cc); fit.innerHTML = `<div class="hc-frame hc-desk"><img src="${list[0]}" alt=""></div>`;
-      steps.push(() => { i = (i + 1) % list.length; slideIn(fit.firstElementChild, list[i]); });
+      el.innerHTML = `<div class="hc-frame hc-desk"><img src="${list[0]}" alt=""></div>`;
+      return () => { i = (i + 1) % list.length; slideIn(el.firstElementChild, list[i]); };
     }
-    const mc = byHref('#miller-high-life');
-    if (mc) {
+    function book(el) {
       const list = ['51106a4333', '0f765eb267', '4cc7fe873f', '2422d0f50f', 'c4f1da9f33', 'bd0f10f585', 'd2c648bb0e', 'e50b0bc0de'].filter(h => IMG[h]).map(src);
-      const fit = $('.fit', mc); let i = 0;
-      fit.innerHTML = `<div class="hc-book" role="img" aria-label="Miller High Life brand guidelines"><div class="hc-base" style="background-image:url('${list[0]}')"></div></div>`;
-      const book = fit.firstElementChild, base = book.firstElementChild;
-      steps.push(() => {
+      let i = 0;
+      el.innerHTML = `<div class="hc-book" role="img" aria-label="Miller High Life brand guidelines"><div class="hc-base" style="background-image:url('${list[0]}')"></div></div>`;
+      const bk = el.firstElementChild, base = bk.firstElementChild;
+      return () => {
         const cur = list[i], next = list[(i + 1) % list.length];
         load(next).then(() => {
           i = (i + 1) % list.length;
-          book.insertAdjacentHTML('beforeend', `<div class="hc-under" style="background-image:url('${next}')"></div><div class="hc-leaf"><i style="background-image:url('${cur}')"></i></div>`);
-          const under = book.children[1], leaf = book.children[2];
+          bk.insertAdjacentHTML('beforeend', `<div class="hc-under" style="background-image:url('${next}')"></div><div class="hc-leaf"><i style="background-image:url('${cur}')"></i></div>`);
+          const under = bk.children[1], leaf = bk.children[2];
           setTimeout(() => leaf.classList.add('go1'), 40);
           setTimeout(() => { leaf.firstChild.style.backgroundImage = `url('${next}')`; leaf.classList.add('go2'); }, 1200);
           setTimeout(() => { base.style.backgroundImage = `url('${next}')`; under.remove(); leaf.remove(); }, 2400);
         });
-      });
+      };
     }
-    const hc = byHref('#haritz'), hz = hc && $('.soon', hc);
-    if (hz) {
+    function hzColor(el) {
       const colors = ['#7d8a69', '#33402e', '#c9533f', '#94a97c', '#6f9ea2']; let i = 0;
-      hz.classList.add('hc-hz');
-      steps.push(() => { i = (i + 1) % colors.length; hz.style.color = colors[i]; });
+      el.classList.add('hc-hz');
+      return () => { i = (i + 1) % colors.length; el.style.color = colors[i]; };
     }
-    // Case Studies page: the Prosody card uses the same clicking-through phones as its homepage tile
-    const cs = [];
-    document.querySelectorAll('#page-case-studies .cs-card').forEach(card => {
-      const th = $('.thumb', card); if (!th) return;
-      if (card.getAttribute('href') === '#prosody') {
-        const slots = [[2, 4, 26, 28, 3], [13, 14, 16, 18, 12], [19, 20, 21, 22, 23, 24]], at = slots.map(() => 0);
-        th.classList.add('hc-thumb', 'hc-phones');
-        th.innerHTML = slots.map(sl => `<div class="hc-frame hc-phone"><img src="${pScreen(sl[0])}" alt=""></div>`).join('');
-        let k = 0;
-        cs.push(() => { const i = k++ % slots.length; at[i] = (at[i] + 1) % slots[i].length; slideIn(th.children[i], pScreen(slots[i][at[i]])); });
-      }
+    // Every place a project's thumbnail appears: the homepage and its category page
+    const places = [
+      ['#page-home', '#home-cards .ptile[href="#prosody"] .fit', phones],
+      ['#page-home', '#home-cards .ptile[href="#corvid-capital"] .fit', desk],
+      ['#page-home', '#home-cards .ptile[href="#miller-high-life"] .fit', book],
+      ['#page-home', '#home-cards .ptile[href="#haritz"] .soon', hzColor],
+      ['#page-case-studies', '.cs-card[href="#prosody"] .thumb', phones, 'hc-thumb'],
+      ['#page-case-studies', '.cs-card[href="#corvid-capital"] .thumb', desk, 'hc-thumb'],
+      ['#page-design-branding', '#grid-design .ptile[href="#miller-high-life"] .fit', book],
+      ['#page-type-design', '#grid-type .ptile[href="#haritz"] .soon', hzColor],
+    ];
+    const groups = [];
+    places.forEach(([page, sel, make, cls]) => {
+      const pg = $(page), el = $(sel); if (!pg || !el) return;
+      if (cls) el.classList.add(cls);
+      let g = groups.find(x => x.pg === pg); if (!g) groups.push(g = { pg, steps: [], t: 0 });
+      g.steps.push(make(el));
     });
     if (still) return;
-    const groups = [[$('#page-home'), steps], [$('#page-case-studies'), cs]].filter(g => g[0] && g[1].length);
-    let t = 0;
     setInterval(() => {
       if (document.hidden) return;
-      const g = groups.find(g => g[0].offsetParent !== null);
-      if (g) g[1][t++ % g[1].length]();
+      const g = groups.find(x => x.pg.offsetParent !== null);
+      if (g) g.steps[g.t++ % g.steps.length]();
     }, 3500);
+  })();
+  // Details rows: shrink each column to its widest line of text so the spaces between columns come out equal
+  (function evenMeta() {
+    const wide = matchMedia('(min-width: 901px)');
+    function fit(dl) {
+      const cols = [...dl.children];
+      cols.forEach(c => c.style.width = '');
+      if (!wide.matches || !dl.offsetParent) return;
+      const w = cols.map(c => {
+        let m = 0;
+        c.querySelectorAll('dt, dd, small').forEach(e => { const r = document.createRange(); r.selectNodeContents(e); [...r.getClientRects()].forEach(b => m = Math.max(m, b.right - c.getBoundingClientRect().left)); });
+        return Math.ceil(m) + 1;
+      });
+      cols.forEach((c, i) => c.style.width = w[i] + 'px');
+    }
+    const all = () => document.querySelectorAll('.hz-meta').forEach(fit);
+    new MutationObserver(() => requestAnimationFrame(all)).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
+    addEventListener('resize', all); addEventListener('hashchange', () => setTimeout(all, 50));
+    if (document.fonts) document.fonts.ready.then(all);
+    all();
   })();
   // Home slideshow: fades every 5 seconds, stops on hover/focus, never moves on its own with reduced motion
   (function homeShow() {

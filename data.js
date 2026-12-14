@@ -40,7 +40,7 @@ window.SITE = {
       "layout": "chapters",
       "cover": "51106a4333",
       "kicker": "Brand Identity Guidelines · 58 pages",
-      "meta": "Medium: Adobe Illustrator, Photoshop\nYear: 2026\nSize: Wire-Bound Booklet: 18.5″ x 5″\nCourse: GRC 400 Graphic Design III\nInstructor: Stanley Byers",
+      "meta": "Medium: Adobe Illustrator, Photoshop\nTimeline: August 24, 2026 – present\nSize: Wire-Bound Booklet: 18.5″ x 5″\nCourse: GRC 400 Graphic Design III\nInstructor: Stanley Byers",
       "desc": "This project is a rebrand of Miller High Life, a brand owned by the Fortune 500 company Molson Coors. I took on this challenge because I already admire the brand’s identity and graphics. It was very important to me to keep the essence of the brand, which ties back to human-made art, tradition, and community. The brand has many iconic elements, and I chose to focus on the Girl in the Moon and her celestial presence.\n\nAll of the illustrations in this project were created by me, which was very important to me to stick to. The mockups are from Resource Boy and were created in Adobe Photoshop, and some images are stock photography from the internet.\n\nThe project also has an accompanying wire-bound booklet, measuring 18.5″ x 5″, that features every brand guideline I created for my rebrand of the company, as shown in these slides.",
       "chapters": [
         [
