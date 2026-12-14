@@ -665,7 +665,7 @@ window.SITE = {
         "Flared Terminals",
         "Curved Stems"
       ],
-      "meta": "Medium: Adobe Illustrator, Fontself, Letterpress\nYear: 2026\nCourse: GRC 410 Typography III\nInstructor: Ashley Fuchs\nDesigned with: Maddie McKenzie and Adaline Saucier",
+      "facts": [["Medium", "Adobe Illustrator, Fontself, Letterpress"], ["Course", "GRC 410 Typography III", "Instructor: Ashley Fuchs"], ["Timeline", "October 7, 2026 – present"], ["Designed with", "Maddie McKenzie and Adaline Saucier"]],
       "story": "Haritz, the Basque word for oak tree, is modern and alive, yet it has ties to history and identity.",
       "tagline": "A Basque-Inspired Typeface Rooted in the Tree of Gernika",
       "zineMiddle": "hz-exhibit-3",
@@ -763,7 +763,7 @@ window.SITE = {
       "italicText": "Haritz is an italic. Its forward lean is intentional: it looks toward the future, carrying a sense of innovation and movement, while the flared terminals, ball terminals and barred A keep hold of traditional Basque lettering. Like the Tree of Gernika, it keeps growing while staying rooted.",
       "earlyImg": "hz-zine-sketch",
       "earlyCaption": "An early sketch, where the A calls back to traditional Basque type and the K carries the movement of contemporary type.",
-      "thanks": "Haritz was a team project. Thank you to my teammates, Maddie McKenzie and Adaline Saucier, for designing this typeface with me, from the first sketches to the exhibition wall. Haritz is the result of countless hours, shared ideas, and a lot of love.",
+      "thanks": "Haritz was a team project. Thank you to my professor, Ashley Fuchs, for guiding us along the way, and to my teammates, Maddie McKenzie and Adaline Saucier, for designing this typeface with me, from the first sketches to the exhibition wall. Haritz is the result of countless hours, shared ideas, and a lot of love.",
       "feedbackIntro": "After developing Haritz, we user tested it with two people: a member of Reno’s Basque community and a graphic designer. These are notes from our sessions.",
       "feedback": [
         {

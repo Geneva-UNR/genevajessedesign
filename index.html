@@ -701,6 +701,20 @@
   .photos.still .photo:only-child { flex: 1 1 100%; max-width: 100%; }
   .photos.still .photo:only-child img { width: 100%; max-height: none; }
 
+
+  /* Haritz: project details as the same info row the case studies use, on the navy band */
+  .p2-meta.hz-meta { margin-top: 48px; border-color: var(--cream); }
+  .hz-meta > div + div { border-left-color: rgba(255, 245, 224, .4); }
+  .hz-meta dt { color: #b9bde0; }
+  .hz-meta dd { color: var(--cream); }
+  @media (max-width: 900px) { .hz-meta > div:nth-child(n+3) { border-top-color: rgba(255, 245, 224, .25); } }
+
+
+  /* Case Studies cards: animated thumbnails, laid out like the homepage tiles */
+  .cs-card .thumb.hc-thumb { display: flex; align-items: center; justify-content: center; gap: 6%; }
+  .cs-card .thumb.hc-thumb .hc-frame img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: top; transition: none; }
+  .cs-card:hover .thumb.hc-thumb img { transform: none; }
+
   .footer { background: var(--ink); color: var(--cream); text-align: center; padding: 28px 16px; font-size: 14px; }
 
   @media (max-width: 760px) {
@@ -1702,6 +1716,7 @@
             ${p.earlyCaption ? `<p class="click-note">Left: the final characteristics page. Right: ${esc(p.earlyCaption.replace(/^An early sketch/, 'an early sketch'))}</p>` : ''}`;
         })() : ''}
         ${p.status ? `<p class="hz-status">${esc(p.status)}</p>` : ''}
+        ${p.facts ? `<dl class="p2-meta hz-meta">${p.facts.map(f => `<div><dt>${esc(f[0])}</dt><dd>${esc(f[1])}${f[2] ? `<br><small>${esc(f[2])}</small>` : ''}</dd></div>`).join('')}</dl>` : ''}
         ${p.meta || p.desc ? `<div class="writeup centered" style="margin-top:40px">${metaHTML(p.meta)}${descHTML(p.desc)}</div>` : ''}
         ${p.inspiration ? `<h2 class="sec-h">Inspiration</h2>
           <div class="hz-block">${p.inspiration.map(t => `<p>${esc(t)}</p>`).join('')}${row(p.inspirationPhotos, 'insp', 'Inspiration')}</div>` : ''}
@@ -1937,7 +1952,7 @@
   (function homeCycle() {
     const cards = [...document.querySelectorAll('#home-cards .ptile')];
     const byHref = h => cards.find(c => c.getAttribute('href') === h);
-    if (!cards.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;   // reduced motion: same thumbnails, they just don't change
     const steps = [];
     const load = url => new Promise(r => { const im = new Image(); im.onload = im.onerror = () => r(im); im.src = url; });
     function slideIn(frame, url) {
@@ -1989,12 +2004,25 @@
       hz.classList.add('hc-hz');
       steps.push(() => { i = (i + 1) % colors.length; hz.style.color = colors[i]; });
     }
-    if (!steps.length) return;
-    const home = $('#page-home');
+    // Case Studies page: the Prosody card uses the same clicking-through phones as its homepage tile
+    const cs = [];
+    document.querySelectorAll('#page-case-studies .cs-card').forEach(card => {
+      const th = $('.thumb', card); if (!th) return;
+      if (card.getAttribute('href') === '#prosody') {
+        const slots = [[2, 4, 26, 28, 3], [13, 14, 16, 18, 12], [19, 20, 21, 22, 23, 24]], at = slots.map(() => 0);
+        th.classList.add('hc-thumb', 'hc-phones');
+        th.innerHTML = slots.map(sl => `<div class="hc-frame hc-phone"><img src="${pScreen(sl[0])}" alt=""></div>`).join('');
+        let k = 0;
+        cs.push(() => { const i = k++ % slots.length; at[i] = (at[i] + 1) % slots[i].length; slideIn(th.children[i], pScreen(slots[i][at[i]])); });
+      }
+    });
+    if (still) return;
+    const groups = [[$('#page-home'), steps], [$('#page-case-studies'), cs]].filter(g => g[0] && g[1].length);
     let t = 0;
     setInterval(() => {
-      if (document.hidden || !home || home.offsetParent === null) return;
-      steps[t++ % steps.length]();
+      if (document.hidden) return;
+      const g = groups.find(g => g[0].offsetParent !== null);
+      if (g) g[1][t++ % g[1].length]();
     }, 3500);
   })();
   // Home slideshow: fades every 5 seconds, stops on hover/focus, never moves on its own with reduced motion
