@@ -310,16 +310,16 @@
   /* ---------- Case study v2 (Prosody): guided chapters, more white, every image clickable ---------- */
   .p2 { --pblue: #0040ff; --p2-line: rgba(24, 0, 87, .14); }
   .p2-wrap { max-width: 1120px; margin: 0 auto; padding: 0 var(--gutter); }
-  .p2-text { max-width: 680px; margin: 0 auto; }
+  .p2-text { max-width: none; margin: 0; }
   .p2 p { font-size: 19px; line-height: 1.6; margin: 0 0 24px; }
   .p2-white { background: #fff; }
-  .p2-ch { padding: clamp(72px, 9vw, 128px) 0; scroll-margin-top: 130px; }
+  .p2-ch { padding: clamp(72px, 9vw, 128px) 0; scroll-margin-top: 90px; }
   .p2-num { display: flex; align-items: center; gap: 14px; justify-content: center; font: 700 14px "Jura", sans-serif !important; letter-spacing: .14em; text-transform: uppercase; color: var(--periwinkle); margin: 0 0 18px !important; }
   .p2-num span { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid currentColor; letter-spacing: 0; font-size: 15px; }
   .p2-h { font: 600 clamp(32px, 4vw, 48px)/1.15 "Jura", sans-serif; color: var(--ink); text-align: center; margin: 0 0 36px; }
   .p2-h2 { margin-top: clamp(80px, 9vw, 120px); }
   .p2-h3 { font: 700 clamp(22px, 2.4vw, 28px)/1.2 "Jura", sans-serif; color: var(--ink); text-align: center; margin: 56px 0 28px; }
-  .p2 .p2-cap { font: 600 14px/1.45 "Inter", sans-serif; color: var(--periwinkle); text-align: center; margin: 18px auto 0; max-width: 680px; }
+  .p2 .p2-cap { font: 600 14px/1.45 "Inter", sans-serif; color: var(--periwinkle); text-align: center; margin: 18px auto 0; max-width: none; }
   .p2-zoom { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
   .p2-zoom:focus-visible { outline: 3px solid var(--periwinkle); outline-offset: 4px; }
   .p2-zoom img { width: 100%; height: auto; }
@@ -327,7 +327,7 @@
   /* Hero */
   .p2-hero { padding: clamp(48px, 6vw, 88px) 0 clamp(56px, 6vw, 80px); text-align: center; overflow: hidden; }
   .p2 .p2-eyebrow { font: 700 14px "Jura", sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--periwinkle); margin: 0 0 10px; }
-  .p2 .p2-lede { font-size: clamp(20px, 2.2vw, 26px); line-height: 1.4; max-width: 640px; margin: 18px auto 44px; color: var(--ink); }
+  .p2 .p2-lede { font-size: clamp(20px, 2.2vw, 26px); line-height: 1.4; max-width: none; margin: 18px 0 44px; color: var(--ink); }
   .p2-meta { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 980px; margin: 0 auto; border-top: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); text-align: left; }
   .p2-meta > div { padding: 16px 18px; }
   .p2-meta > div + div { border-left: 1px solid var(--p2-line); }
@@ -368,7 +368,7 @@
   .pp-card dt { font: 700 12px/1.6 "Jura", sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--periwinkle); }
   .pp-card dd { margin: 0; font: 600 15px/1.45 "Inter", sans-serif; color: var(--ink); }
   .p2-band { background: var(--ink); color: var(--cream); padding: clamp(64px, 8vw, 112px) 0; }
-  .p2 .p2-statement { font: 600 clamp(24px, 3vw, 36px)/1.4 "Jura", sans-serif; max-width: 900px; margin: 0 auto; text-align: center; }
+  .p2 .p2-statement { font: 600 clamp(24px, 3vw, 36px)/1.4 "Jura", sans-serif; max-width: none; margin: 0; text-align: center; }
   .p2-statement mark { background: var(--periwinkle); color: var(--cream); border-radius: .18em; padding: .04em .18em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 
   /* 02 Research */
@@ -697,10 +697,14 @@
   .photos.still { overflow: visible; justify-content: center; padding: 8px 0 0; scroll-snap-type: none; }
   .photos.still > * { margin: 0; }
   .photos.still .photo { height: auto; flex: 0 1 auto; min-width: 0; }
-  .photos.still .photo img { display: block; width: auto; height: auto; max-width: 100%; max-height: calc(var(--rowh) * .85); }
+  .photos.still .photo img { display: block; width: auto; height: calc(var(--rowh) * .85); max-width: 100%; object-fit: contain; }
+  .photos.still.fill { justify-content: flex-start; gap: 24px; }
+  .photos.still.fill .photo { min-width: 0; height: auto; }
+  .photos.still.fill .photo img { width: 100%; height: 100%; max-width: none; object-fit: cover; }
+  .photos.still.fill .hz-blank { height: auto; }
   .photos.still .photo:hover, .photos.still .photo:focus-visible { transform: none; }
   .photos.still .photo:only-child { flex: 1 1 100%; max-width: 100%; }
-  .photos.still .photo:only-child img { width: 100%; max-height: none; }
+  .photos.still .photo:only-child img { width: 100%; height: auto; max-height: none; }
 
 
   /* Haritz: project details as the same info row the case studies use, on the navy band */
@@ -723,6 +727,104 @@
   .cs-card .thumb.hc-thumb { display: flex; align-items: center; justify-content: center; gap: 6%; }
   .cs-card .thumb.hc-thumb .hc-frame img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: top; transition: none; }
   .cs-card:hover .thumb.hc-thumb img { transform: none; }
+
+
+  /* Back to start: shows on the last slide / at the end of a photo row */
+  .ss-restart, .lb-restart, .row-restart { font: 600 14px "Inter", sans-serif; color: inherit; background: transparent; border: 1.5px solid currentColor; border-radius: 999px; padding: 8px 16px; cursor: pointer; visibility: hidden; }
+  .ss-restart.on, .lb-restart.on, .row-restart.on { visibility: visible; }
+  .ss-restart { display: block; margin: 12px auto 0; }
+  .lb-restart { position: absolute; left: 50%; top: 16px; transform: translateX(-50%); color: #fff; }
+  .lb .lb-cap { display: none; }
+  .lb.has-cap { flex-direction: column; gap: 18px; }
+  .lb.has-cap img { max-height: calc(100% - min(30vh, 220px) - 18px); }
+  .lb.has-cap .lb-cap { display: block; max-width: 760px; max-height: min(30vh, 220px); overflow-y: auto; color: var(--cream); font: 400 15px/1.55 "Inter", sans-serif; text-align: left; }
+  .lb-cap b { display: block; font-weight: 700; margin-bottom: 4px; }
+  .lb-cap span { display: block; }
+  .lb-cap small { display: block; margin-top: 8px; font-size: 13px; opacity: .8; }
+  .lb-cap a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+  .row-ctrls button.row-restart { width: auto; height: 40px; border-radius: 999px; font-size: 14px; color: var(--cream); }
+  .home-show .ss-restart { color: var(--cream); }
+  /* Haritz additions */
+  .hz-why { max-width: none; }
+  .hz-why .hz-text + .hz-text, .hz-why p + p { margin-top: 14px; }
+  .hz-why a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+  .hz-glyphs { margin-bottom: 22px; }
+  .hz-role { max-width: none; margin: 18px 0 0; font: 400 16px/1.6 "Inter", sans-serif; color: var(--cream); }
+  .hz-role b { font-weight: 700; }
+  .to-top { white-space: nowrap; flex: none; font: 600 15px "Inter", sans-serif; color: inherit; background: transparent; border: 1.5px solid currentColor; border-radius: 999px; padding: 9px 18px; cursor: pointer; }
+  .to-top:hover { background: var(--cream); color: var(--ink); }
+  .cs-nav .to-top:hover { background: var(--ink); color: var(--cream); }
+  .to-top:focus-visible { outline: 3px solid var(--periwinkle); outline-offset: 3px; }
+  .end-nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 28px; }
+  .end-nav .back { margin-top: 0; }
+  .writeup .to-top { color: var(--cream); }
+  .cs-nav { align-items: center; }
+  .hz-tester { margin: clamp(40px, 5vw, 64px) 0 0; --tt: 96px; }
+  .tt-box { position: relative; background: var(--cream); color: var(--ink); border-radius: 6px; padding: clamp(18px, 3vw, 36px); min-height: calc(var(--tt) * 1.6 + 40px); display: flex; align-items: center; cursor: text; }
+  .tt-input { display: block; width: 100%; resize: none; overflow: hidden; border: 0; background: transparent; color: var(--ink); font-size: var(--tt); line-height: 1.25; padding: 0; outline: none; text-align: center; }
+  .tt-box:focus-within { box-shadow: 0 0 0 3px var(--periwinkle); }
+  .tt-demo { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 18px; text-align: center; transition: opacity .5s ease; }
+  .tt-demo.fade, .tt-demo.off { opacity: 0; }
+  .tt-demo.off { pointer-events: none; transition: none; }
+  .tt-line { display: inline-flex; align-items: center; flex-wrap: wrap; justify-content: center; }
+  .tt-word { font-size: var(--tt); line-height: 1.1; }
+  .tt-caret { display: inline-block; width: max(3px, calc(var(--tt) * .045)); height: calc(var(--tt) * .9); margin-left: calc(var(--tt) * .08); background: var(--ink); animation: tt-blink 1.05s steps(1) infinite; }
+  @keyframes tt-blink { 50% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .tt-caret { animation: none; } }
+  .tt-gloss { font: 600 clamp(14px, 1.4vw, 18px) "Inter", sans-serif; color: var(--periwinkle); letter-spacing: .04em; }
+  .tt-tools { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 14px 0 0; font: 600 14px "Inter", sans-serif; }
+  .tt-tools label { display: flex; align-items: center; gap: 10px; }
+  .tt-size { width: min(240px, 45vw); accent-color: var(--cream); }
+  .tt-clear { font: 600 14px "Inter", sans-serif; color: var(--cream); background: transparent; border: 1.5px solid var(--cream); border-radius: 999px; padding: 7px 16px; cursor: pointer; }
+  .tt-clear:hover { background: var(--cream); color: var(--ink); }
+  @media (max-width: 600px) { .hz-tester { --tt: 56px; } }
+  .sketches, .book-photos { margin-top: clamp(48px, 7vw, 96px); }
+  .sk-text { max-width: none; font-size: 18px; line-height: 1.7; }
+  .sk-stack { position: relative; width: min(100%, 480px); margin: 28px auto 0; }
+  .sk-stack button { display: block; padding: 0; border: 0; background: #fff; cursor: zoom-in; box-shadow: 0 12px 32px rgba(0, 0, 0, .3); transition: transform .4s ease; }
+  .sk-stack img { display: block; width: 100%; height: auto; }
+  .sk-main { width: 82%; transform: rotate(-1.5deg); }
+  .sk-side { position: absolute; right: 0; top: 50%; width: 32%; transform: translateY(-50%) rotate(3deg); z-index: 1; }
+  .sk-side:hover { transform: translateY(-50%) scale(1.02) !important; }
+  .sk-stack button:hover { transform: rotate(0) scale(1.02); z-index: 2; }
+  .hz-swatches { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin: 20px 0 6px; }
+  .pms { display: block; width: 100%; text-align: left; background: #fff; padding: 12px 12px 16px; border: 0; border-radius: 3px; box-shadow: 0 6px 16px rgba(0, 0, 0, .25); cursor: pointer; font: inherit; transition: transform .2s ease; }
+  .pms:hover { transform: translateY(-3px); }
+  .pms:focus-visible { outline: 3px solid var(--cream); outline-offset: 3px; }
+  .pms-chip { position: relative; display: block; aspect-ratio: 4 / 3; }
+  .pms-mix { position: absolute; inset: 0; background: rgba(255, 255, 255, .94); color: #111; padding: 14px 16px; display: flex; flex-direction: column; justify-content: center; gap: 4px; font: 500 15px/1.4 "Inter", sans-serif; opacity: 0; transition: opacity .25s ease; }
+  .pms[aria-expanded="true"] .pms-mix { opacity: 1; }
+  .pms-mix b { font-weight: 700; margin-bottom: 4px; }
+  .pms-row { display: flex; justify-content: space-between; gap: 12px; }
+  .pms-name { display: block; margin-top: 14px; color: #111; font: 700 15px/1.3 "Inter", sans-serif; letter-spacing: .02em; }
+  .pms-name span { display: block; font-weight: 600; }
+  .hz-end { display: block; width: 100%; margin: clamp(40px, 6vw, 80px) 0 0; padding: 0; border: 0; background: none; cursor: zoom-in; }
+  .hz-end img { display: block; width: 100%; height: auto; }
+  .hz-end.hz-ph { aspect-ratio: 16 / 9; cursor: default; font: 700 18px "Jura", sans-serif; color: var(--cream); }
+  .hz-swnote { text-align: left; margin-bottom: 18px; }
+  .pms-brand { font-style: normal; }
+  @media (max-width: 700px) { .hz-swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .pms { padding: 8px 8px 12px; } .pms-chip { aspect-ratio: 1; } .pms-mix { padding: 8px 10px; font-size: 12.5px; gap: 2px; } .pms-mix b { margin-bottom: 2px; } .pms-brand { display: none; } .pms-row { gap: 6px; } }
+
+
+  /* Haritz: letter revisions fading through on shared guide lines */
+  .hz-evo { margin: 8px 0 28px; }
+  .evo-intro { font-size: 18px; line-height: 1.7; margin: 0 0 18px; max-width: none; }
+  .evo-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .evo-card { margin: 0; }
+  .evo-stage { position: relative; aspect-ratio: 1; background: var(--cream); overflow: hidden; }
+  .evo-stage img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .9s ease; z-index: 1; }
+  .evo-stage img.on { opacity: 1; }
+  .evo-stage i { position: absolute; left: 0; right: 0; border-top: 1px solid rgba(79, 87, 137, .55); }
+  .evo-stage .g-cap { top: 22.5%; } .evo-stage .g-x { top: 43.3%; border-top-style: dashed; } .evo-stage .g-base { top: 72.5%; border-top: 1.5px solid var(--periwinkle); }
+  .evo-card:first-child .evo-stage i::after { position: absolute; left: 6px; bottom: 2px; font: 600 10px "Inter", sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--periwinkle); }
+  .evo-card:first-child .g-cap::after { content: "Cap height"; } .evo-card:first-child .g-x::after { content: "x-height"; } .evo-card:first-child .g-base::after { content: "Baseline"; }
+  .evo-card figcaption { display: none; }
+  .evo-steps { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+  .evo-steps button { font: 600 14px "Inter", sans-serif; color: var(--cream); background: transparent; border: 1.5px solid var(--cream); border-radius: 999px; padding: 7px 14px; cursor: pointer; }
+  .evo-steps button[aria-pressed="true"] { background: var(--cream); color: var(--ink); }
+  .hz-chars { margin-top: 8px; }
+  @media (max-width: 700px) { .evo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (prefers-reduced-motion: reduce) { .evo-stage img { transition: none; } }
 
   .footer { background: var(--ink); color: var(--cream); text-align: center; padding: 28px 16px; font-size: 14px; }
 
@@ -747,8 +849,8 @@
   .ss { position: relative; }
   .ss-stage { display: flex; justify-content: center; }
   .ss-frame { position: relative; background: #fff; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,.18); }
-  .ss-frame.phone { width: min(300px, 80vw); aspect-ratio: 402 / 874; border-radius: 28px; border: 6px solid var(--black); overflow-y: auto; scrollbar-width: thin; }
-  .ss-frame.desktop { width: 100%; aspect-ratio: 1440 / 1024; border-radius: 6px; }
+  .ss-frame.phone { width: min(300px, 80vw, calc((100vh - 220px) * 402 / 874)); aspect-ratio: 402 / 874; border-radius: 28px; border: 6px solid var(--black); overflow-y: auto; scrollbar-width: thin; }
+  .ss-frame.desktop { width: min(100%, calc((100vh - 200px) * 1440 / 1024)); aspect-ratio: 1440 / 1024; border-radius: 6px; }
   .ss-frame img { width: 100%; height: auto; display: block; }
   .ss-frame.desktop img { height: 100%; object-fit: contain; }
   .ss-bar { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 18px; }
@@ -774,7 +876,7 @@
   /* =========================================================
      Portfolio v2 (from the "website p3 – full portfolio" Figma page)
      ========================================================= */
-  :root { --pad: clamp(16px, 2.8vw, 40px); --rowh: clamp(300px, 42vw, 600px); }
+  :root { --pad: clamp(16px, 2.8vw, 40px); --rowh: clamp(260px, min(42vw, 62vh), 600px); }
   .kicker { font: 700 clamp(18px, 2vw, 24px)/1.2 "Jura", sans-serif; color: var(--periwinkle); text-align: center; margin: 0 0 8px; }
   .kicker a { text-decoration: none; }
   .kicker a:hover { text-decoration: underline; }
@@ -818,6 +920,7 @@
   .photos > :last-child { margin-right: auto; }
   .photo { flex: none; height: var(--rowh); scroll-snap-align: start; cursor: zoom-in; background: none; border: 0; padding: 0; }
   .photo img { height: 100%; width: auto; max-width: none; }
+  .photos.noted .photo img { outline: 1px solid rgba(255, 245, 224, .35); outline-offset: -1px; }
   .photo.panel { background: #fff; display: flex; align-items: center; justify-content: center; }
   .photo:focus-visible, .cell:focus-visible { outline: 3px solid var(--cream); outline-offset: 3px; }
   .row-ctrls { display: flex; align-items: center; gap: 12px; margin-top: 6px; }
@@ -826,8 +929,8 @@
   .row-ctrls button:disabled { opacity: .3; cursor: default; }
 
   /* Write-up */
-  .writeup { max-width: 900px; margin: 48px 0 0; }
-  .writeup.centered { max-width: 835px; margin-left: auto; margin-right: auto; } /* Figma: write-up column centered on the page */
+  .writeup { max-width: none; margin: 48px 0 0; }
+  .writeup.centered { max-width: none; }
   .writeup .meta { font: 600 15px/1.8 "Inter", sans-serif; color: var(--cream); opacity: .85; margin: 0 0 24px; white-space: pre-line; }
   .writeup .meta b { color: var(--cream); opacity: 1; }
   .writeup p.desc { font-size: 18px; line-height: 1.7; margin: 0 0 20px; }
@@ -848,7 +951,7 @@
   .tabs [role="tab"]:focus-visible { outline: 3px solid var(--periwinkle); outline-offset: 2px; }
   .tabpanel h3 { font: 700 26px "Jura", sans-serif; margin: 0 0 10px; }
   .tabpanel .meta { white-space: pre-line; font: 600 15px/1.8 "Inter", sans-serif; opacity: .85; margin: 0 0 14px; }
-  .tabpanel p.desc { max-width: 900px; font-size: 18px; line-height: 1.7; margin: 0 0 24px; }
+  .tabpanel p.desc { max-width: none; font-size: 18px; line-height: 1.7; margin: 0 0 24px; }
   .cells { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
   .cell { background: #fff; aspect-ratio: 668 / 460; padding: 28px; display: flex; align-items: center; justify-content: center; cursor: zoom-in; border: 0; }
   .cell img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
@@ -880,7 +983,7 @@
   .title-band.hz-title .hz-tag { font-size: clamp(22px, 2.8vw, 40px); line-height: 1.25; margin: clamp(14px, 2vw, 26px) auto 0; text-align: center; color: var(--ink); letter-spacing: .03em; }
   /* Zine pages 03 + 05 side by side at the top (exported from the Illustrator zine file) */
   .hz-zpages { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 32px); max-width: 1240px; margin: 0 auto; }
-  .hz-thanks { margin: clamp(48px, 6vw, 80px) 0 0; padding-top: 28px; border-top: 1px solid rgba(255,245,224,.3); max-width: 900px; }
+  .hz-thanks { margin: clamp(48px, 6vw, 80px) 0 0; padding-top: 28px; border-top: 1px solid rgba(255,245,224,.3); max-width: none; }
   .hz-thanks .hz-sub { margin: 0 0 8px; }
   .hz-zpages.three { max-width: 1400px; gap: clamp(12px, 1.8vw, 26px); }
   .hz-zpages .zp { display: block; padding: 0; border: 0; background: none; cursor: zoom-in; }
@@ -889,12 +992,12 @@
   /* Process / inspiration photos: full-width sideways rows like the other project pages */
   .hz-block { margin: 0 0 clamp(36px, 5vw, 64px); }
   .hz-block h3 { font: 700 24px "Jura", sans-serif; margin: 0 0 10px; }
-  .hz-block > p { font-size: 18px; line-height: 1.7; margin: 0 0 18px; max-width: 900px; }
+  .hz-block > p { font-size: 18px; line-height: 1.7; margin: 0 0 18px; max-width: none; }
   .hz-block .gallery { margin-top: 18px; }
   .hz-blank { aspect-ratio: 2 / 3; border: 2px dashed rgba(255,245,224,.35); cursor: default; }
   .hz-text.hz-note { margin: 26px 0 0; }
-  .hz-status { max-width: 835px; margin: 28px auto 0; font-style: italic; opacity: .8; text-align: center; }
-  .hz-text { max-width: 900px; font-size: 18px; line-height: 1.7; margin: 0 0 24px; }
+  .hz-status { max-width: none; margin: 28px 0 0; font-style: italic; opacity: .8; text-align: left; }
+  .hz-text { max-width: none; font-size: 18px; line-height: 1.7; margin: 0 0 24px; }
   .hz-wrap { display: grid; grid-template-columns: minmax(220px, 300px) minmax(0, 1fr); gap: 24px; align-items: start; }
   .hz-view { position: sticky; top: 90px; background: var(--cream); color: var(--ink); text-align: center; padding: 18px 16px 16px; }
   .hz-view .g { display: flex; align-items: center; justify-content: center; height: 220px; font-size: 150px; line-height: 1; white-space: nowrap; overflow: hidden; }
@@ -919,7 +1022,7 @@
   .hz-aa figure { margin: 0; background: var(--cream); color: var(--ink); text-align: center; padding: 14px; }
   .hz-aa .g { font-size: 100px; line-height: 1.1; }
   .hz-aa figcaption { font: 700 15px "Jura", sans-serif; }
-  .hz-traits { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+  .hz-traits { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; align-items: start; }
   .hz-poster { border: 2px dashed rgba(255,245,224,.5); aspect-ratio: 2 / 3; display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; opacity: .8; font: 700 18px "Jura", sans-serif; }
   .hz-traits ol { margin: 0; padding-left: 0; list-style: none; font-size: 18px; line-height: 1.7; }
   .hz-story { font: 700 clamp(20px, 2.4vw, 28px)/1.45 "Jura", sans-serif; max-width: 900px; margin: 22px auto 0; text-align: center; color: var(--ink); }
@@ -939,10 +1042,12 @@
   .hz-shot { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
   .hz-shot img { display: block; width: 100%; height: auto; }
   .hz-more { position: absolute; right: 10px; bottom: 10px; background: var(--cream); color: var(--ink); font: 700 14px "Jura", sans-serif; padding: 6px 10px; }
-  .hz-fb { display: grid; gap: 18px; }
-  .hz-fb h3 { font: 700 22px "Jura", sans-serif; margin: 10px 0 0; }
-  .hz-fb .hz-quotes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .hz-fb .hz-quote p { margin: 0; font-size: 17px; line-height: 1.6; }
+  .hz-fb { margin: 6px 0 0; border-top: 1px solid rgba(255, 245, 224, .25); }
+  .hz-fb .fb-q { padding: 14px 0; border-bottom: 1px solid rgba(255, 245, 224, .25); }
+  .hz-fb dt { font: 700 17px "Jura", sans-serif; margin: 0 0 6px; }
+  .hz-fb dd { margin: 0; font-size: 16px; line-height: 1.6; } .hz-fb dd + dd { margin-top: 6px; }
+  .hz-fb dd b { font-weight: 600; }
+  .hz-testing .fb-take { margin: 16px 0 0; }
   @media (max-width: 760px) {
     .hz-zpages { grid-template-columns: 1fr !important; }
     .hz-quotes, .hz-step { grid-template-columns: 1fr; }
@@ -1061,19 +1166,9 @@
     </div>
   </header>
 
-  <nav class="p2-chap" aria-label="Case study chapters"><ol>
-    <li><button type="button" data-goto="p-problem"><span>01</span>Problem</button></li>
-    <li><button type="button" data-goto="p-research"><span>02</span>Research</button></li>
-    <li><button type="button" data-goto="p-ideas"><span>03</span>Ideas</button></li>
-    <li><button type="button" data-goto="p-structure"><span>04</span>Structure</button></li>
-    <li><button type="button" data-goto="p-design"><span>05</span>Design</button></li>
-    <li><button type="button" data-goto="p-revisions"><span>06</span>Revisions</button></li>
-    <li><button type="button" data-goto="p-outcome"><span>07</span>Outcome</button></li>
-  </ol></nav>
-
   <section class="p2-ch p2-white" id="p-problem">
     <div class="p2-wrap">
-      <p class="p2-num"><span>01</span>The problem</p>
+      <p class="p2-num">The problem</p>
       <h2 class="p2-h">The skill, and who is losing it</h2>
       <div class="p2-persona">
         <div class="pp-card">
@@ -1106,7 +1201,7 @@
 
   <section class="p2-ch" id="p-research">
     <div class="p2-wrap">
-      <p class="p2-num"><span>02</span>Research</p>
+      <p class="p2-num">Research</p>
       <h2 class="p2-h">What Charlie does instead, now</h2>
       <div class="p2-text"><p>Although there are apps that help, none of them tackle the actual problem of not being able to recognize facial expressions or handle the conflict that can arise from this.</p></div>
       <div class="p2-compare">
@@ -1122,7 +1217,7 @@
 
   <section class="p2-ch p2-white" id="p-ideas">
     <div class="p2-wrap">
-      <p class="p2-num"><span>03</span>Ideas &amp; identity</p>
+      <p class="p2-num">Ideas &amp; identity</p>
       <h2 class="p2-h">Sketching it out</h2>
       <div class="p2-sketches">
         <button type="button" class="p2-zoom" data-zoom="sketch" aria-label="Enlarge sketch sheet 1"><img src="assets/prosody/sketches-sheet-4.jpg" alt="Pencil sketches of early Prosody screen ideas, sheet 1" loading="lazy"></button>
@@ -1151,7 +1246,7 @@
 
   <section class="p2-ch" id="p-structure">
     <div class="p2-wrap">
-      <p class="p2-num"><span>04</span>Structure</p>
+      <p class="p2-num">Structure</p>
       <h2 class="p2-h">The system map</h2>
       <div class="p2-text"><p>I chose six main sections because together they cover community, help, practice, and reflection. Adding features like videos or a feed would disrupt the simple, calming environment of the app.</p></div>
       <div class="p2-map">
@@ -1211,16 +1306,16 @@
 
   <section class="p2-ch p2-white" id="p-design">
     <div class="p2-wrap">
-      <p class="p2-num"><span>05</span>Design</p>
+      <p class="p2-num">Design</p>
       <h2 class="p2-h">My kit</h2>
-      <div class="p2-text"><p>I built the logo, some of the icons, the nav bar, and the page layouts.</p></div>
+      <div class="p2-text"><p>I designed Prosody’s visual system: the logo, the navigation bar, the layout of every page, and a set of the app’s icons.</p></div>
       <div class="p2-final"><button type="button" class="p2-zoom" data-zoom="pfinal" aria-label="Enlarge: Prosody final design"><img src="assets/prosody-final-design.png" alt="Prosody final design: the app screens laid out together" loading="lazy"></button></div>
     </div>
   </section>
 
   <section class="p2-ch" id="p-revisions">
     <div class="p2-wrap">
-      <p class="p2-num"><span>06</span>Revisions</p>
+      <p class="p2-num">Revisions</p>
       <h2 class="p2-h">The hard parts</h2>
       <div class="p2-text"><p>Although my original design is not a far cry from my final revised one, there are a few key things that I changed.</p></div>
       <div class="p2-qs">
@@ -1246,7 +1341,7 @@
 
   <section class="p2-ch p2-end" id="p-outcome">
     <div class="p2-wrap">
-      <p class="p2-num"><span>07</span>Outcome</p>
+      <p class="p2-num">Outcome</p>
       <div class="p2-two">
         <div><h2 class="p2-h">What I would change next</h2><p>Next, I would test Prosody with real users who have low vision, and add more emotions to practice beyond anger.</p></div>
         <div><h2 class="p2-h">Looking back</h2><p>This project taught me how important revision and feedback are. Revision and trial and error made Prosody even more accessible, and it would not have gotten to that point without feedback and sharing my work with other people.</p></div>
@@ -1255,7 +1350,7 @@
     </div>
   </section>
 
-  <div class="cs-nav"><a href="#case-studies">← All case studies</a><a href="#corvid-capital">Corvid Capital →</a></div>
+  <div class="cs-nav"><a href="#case-studies">← All case studies</a><button type="button" class="to-top">↑ Back to top</button><a href="#corvid-capital">Corvid Capital →</a></div>
 </article>
 
 <!-- ============ CORVID CAPITAL (Kakeibo case study, assignment order) ============ -->
@@ -1276,19 +1371,9 @@
     </div>
   </header>
 
-  <nav class="p2-chap" aria-label="Case study chapters"><ol>
-    <li><button type="button" data-goto="c-problem"><span>01</span>Problem</button></li>
-    <li><button type="button" data-goto="c-research"><span>02</span>Research</button></li>
-    <li><button type="button" data-goto="c-wireframes"><span>03</span>Wireframes</button></li>
-    <li><button type="button" data-goto="c-library"><span>04</span>Library</button></li>
-    <li><button type="button" data-goto="c-design"><span>05</span>Design</button></li>
-    <li><button type="button" data-goto="c-states"><span>06</span>States &amp; Claude</button></li>
-    <li><button type="button" data-goto="c-outcome"><span>07</span>Outcome</button></li>
-  </ol></nav>
-
   <section class="p2-ch p2-white" id="c-problem">
     <div class="p2-wrap">
-      <p class="p2-num"><span>01</span>The problem</p>
+      <p class="p2-num">The problem</p>
       <h2 class="p2-h">Anne, her goal, and what makes it hard</h2>
       <div class="p2-persona">
         <div class="pp-card">
@@ -1319,7 +1404,7 @@
 
   <section class="p2-ch" id="c-research">
     <div class="p2-wrap">
-      <p class="p2-num"><span>02</span>Research</p>
+      <p class="p2-num">Research</p>
       <h2 class="p2-h">The teardown</h2>
       <div class="p2-text"><p>Before designing, I analyzed other banking apps. Two findings shaped my decisions. Most banking apps don’t track cash at all, which led to the Tip Jar. Most banking apps also feel corporate and cold, which led to the mascot and the bright, fun colors.</p></div>
       <div class="cv-tcards"><div><h4>Schwab</h4><p class="cv-st"><b>Steal</b>Estimated income display</p><p class="cv-lv"><b>Leave</b>Account section layout</p></div><div><h4>Rocket Money</h4><p class="cv-st"><b>Steal</b>Account section layout</p><p class="cv-lv"><b>Leave</b>Cluttered upcoming transactions</p></div><div><h4>Monarch</h4><p class="cv-st"><b>Steal</b>Dashboard layout</p><p class="cv-lv"><b>Leave</b>Income and payments on the chart</p></div><div><h4>Wealthfront</h4><p class="cv-st"><b>Steal</b>Chart layout and overlapping opacity</p><p class="cv-lv"><b>Leave</b>Too many account tabs</p></div><div><h4>Fidelity</h4><p class="cv-st"><b>Steal</b>Big, bold account balance</p><p class="cv-lv"><b>Leave</b>Page split into sections</p></div></div><details class="cv-more"><summary>See the full teardown</summary><div class="cv-tear" tabindex="0" aria-label="Teardown of five banking apps (scrolls sideways on small screens)"><table><thead><tr><th scope="col"><span class="sr">Question</span></th><th scope="col">Schwab</th><th scope="col">Rocket Money</th><th scope="col">Monarch</th><th scope="col">Wealthfront</th><th scope="col">Fidelity</th></tr></thead><tbody><tr><th scope="row">Accounts before you scroll</th><td>Schwab investment accounts. Loan, Indiv Brk 387, SPC 053, Indiv Brk 294</td><td>Checking, card balance, net cash, savings, investments</td><td>None displayed</td><td>My personal account</td><td>The individual investment account</td></tr><tr><th scope="row">Where the goal lives in the nav</th><td>What We Offer → Guidance &amp; Advice → Financial Planning and Retirement Planning</td><td>Account → savings → Financial goals</td><td>Goals → savings goals → add goals</td><td>Home dashboard</td><td>Planning (found on the bottom nav bar)</td></tr><tr><th scope="row">What the empty state says</th><td>“You haven’t bookmarked any pages yet”</td><td>“Connect your primary financial data”</td><td>“No categories exist”</td><td>Build a financial plan · Link external accounts · Open a cash account</td><td>“We are currently aware of an issue with some 3rd party browser plugins…”</td></tr><tr><th scope="row">Confirming a transfer, and when it fails</th><td>Double check details → Submit and Authorize → confirmation is sent. Transaction rejection alert → money goes back to your account</td><td>Login → dashboard → savings → name → recent transactions → in-app and email alert</td><td>Transactions → debit/credit → verify category → mark as reviewed. Pending → failed status</td><td>Dashboard → transfer money → deposit → details → confirm. “Action required to finish linking” popup</td><td>Accounts and trade → transfer/portfolio</td></tr><tr><th scope="row">Is there a chart, what does it encode</th><td>Yes, a bar chart showing dividends and interest</td><td>Yes, it shows your current spending this month versus last month</td><td>Yes, it shows your income/paycheck and sorts how you are spending money into categories</td><td>Yes, it tracks your cash and investments over time</td><td>Yes, it tracks your balance as well as gains and losses</td></tr><tr class="cv-steal"><th scope="row">One to steal</th><td>The way the estimated income is displayed</td><td>The layout of the account section of the page</td><td>The dashboard layout</td><td>The chart layout and overlapping opacity</td><td>The large bold display of the account balance</td></tr><tr class="cv-leave"><th scope="row">One to leave</th><td>The way the account section is displayed</td><td>The clutter of the upcoming transactions</td><td>The way the income and payments are displayed on the chart</td><td>All of the account page tabs</td><td>The divided sections across the page</td></tr></tbody></table></div></details>
@@ -1334,7 +1419,7 @@
 
   <section class="p2-ch p2-white" id="c-wireframes">
     <div class="p2-wrap">
-      <p class="p2-num"><span>03</span>Wireframes</p>
+      <p class="p2-num">Wireframes</p>
       <h2 class="p2-h">Sixteen wireframes, four finals</h2>
       <div class="p2-text"><p>The wireframes started out very experimental, since I had so many of them. Once I decided the direction I wanted to go in, it was easy to narrow them down to four final wireframes and build off of them.</p></div>
       <div class="cv-wall"><div class="cv-wcol"><h4>Dashboard</h4><figure class="cv-wf"><button type="button" class="p2-zoom " data-zoom="wf" aria-label="Enlarge: Dashboard wireframe, version 1"><img src="assets/corvid/wireframes/dash-1.png" alt="Dashboard wireframe, version 1" loading="lazy"></button></figure><figure class="cv-wf is-final"><button type="button" class="p2-zoom " data-zoom="wf" aria-label="Enlarge: Dashboard wireframe, version 2 (final)"><img src="assets/corvid/wireframes/dash-2.png" alt="Dashboard wireframe, version 2 (final)" loading="lazy"></button><figcaption>Final</figcaption></figure><figure class="cv-wf"><button type="button" class="p2-zoom " data-zoom="wf" aria-label="Enlarge: Dashboard wireframe, version 3"><img src="assets/corvid/wireframes/dash-3.png" alt="Dashboard wireframe, version 3" loading="lazy"></button></figure><figure class="cv-wf"><button type="button" class="p2-zoom " data-zoom="wf" aria-label="Enlarge: Dashboard wireframe, version 4"><img src="assets/corvid/wireframes/dash-4.png" alt="Dashboard wireframe, version 4" loading="lazy"></button></figure></div><div class="cv-wcol"><h4>Accounts</h4><figure class="cv-wf is-final"><button type="button" class="p2-zoom " data-zoom="wf" aria-label="Enlarge: Accounts wireframe, version 1 (final)"><img src="assets/corvid/wireframes/acct-1.png" alt="Accounts wireframe, version 1 (final)" loading="lazy"></button><figcaption>Final</figcaption></figure><figure class="cv-wf"><button type="button" class="p2-zoom " data-zoom="wf" aria-label="Enlarge: Accounts wireframe, version 2"><img src="assets/corvid/wireframes/acct-2.png" alt="Accounts wireframe, version 2" loading="lazy"></button></figure><figure class="cv-wf"><button type="button" class="p2-zoom " data-zoom="wf" aria-label="Enlarge: Accounts wireframe, version 3"><img src="assets/corvid/wireframes/acct-3.png" alt="Accounts wireframe, version 3" loading="lazy"></button></figure><figure class="cv-wf"><button type="button" class="p2-zoom " data-zoom="wf" aria-label="Enlarge: Accounts wireframe, version 4"><img src="assets/corvid/wireframes/acct-4.png" alt="Accounts wireframe, version 4" loading="lazy"></button></figure></div><div class="cv-wcol"><h4>Your Goal</h4><figure class="cv-wf"><button type="button" class="p2-zoom " data-zoom="wf" aria-label="Enlarge: Your Goal wireframe, version 1"><img src="assets/corvid/wireframes/goal-1.png" alt="Your Goal wireframe, version 1" loading="lazy"></button></figure><figure class="cv-wf"><button type="button" class="p2-zoom " data-zoom="wf" aria-label="Enlarge: Your Goal wireframe, version 2"><img src="assets/corvid/wireframes/goal-2.png" alt="Your Goal wireframe, version 2" loading="lazy"></button></figure><figure class="cv-wf is-final"><button type="button" class="p2-zoom " data-zoom="wf" aria-label="Enlarge: Your Goal wireframe, version 3 (final)"><img src="assets/corvid/wireframes/goal-3.png" alt="Your Goal wireframe, version 3 (final)" loading="lazy"></button><figcaption>Final</figcaption></figure><figure class="cv-wf"><button type="button" class="p2-zoom " data-zoom="wf" aria-label="Enlarge: Your Goal wireframe, version 4"><img src="assets/corvid/wireframes/goal-4.png" alt="Your Goal wireframe, version 4" loading="lazy"></button></figure></div><div class="cv-wcol"><h4>The Move</h4><figure class="cv-wf is-final"><button type="button" class="p2-zoom " data-zoom="wf" aria-label="Enlarge: The Move wireframe, version 1 (final)"><img src="assets/corvid/wireframes/move-1.png" alt="The Move wireframe, version 1 (final)" loading="lazy"></button><figcaption>Final</figcaption></figure><figure class="cv-wf"><button type="button" class="p2-zoom " data-zoom="wf" aria-label="Enlarge: The Move wireframe, version 2"><img src="assets/corvid/wireframes/move-2.png" alt="The Move wireframe, version 2" loading="lazy"></button></figure><figure class="cv-wf"><button type="button" class="p2-zoom " data-zoom="wf" aria-label="Enlarge: The Move wireframe, version 3"><img src="assets/corvid/wireframes/move-3.png" alt="The Move wireframe, version 3" loading="lazy"></button></figure><figure class="cv-wf"><button type="button" class="p2-zoom " data-zoom="wf" aria-label="Enlarge: The Move wireframe, version 4"><img src="assets/corvid/wireframes/move-4.png" alt="The Move wireframe, version 4" loading="lazy"></button></figure></div></div>
@@ -1343,7 +1428,7 @@
 
   <section class="p2-ch" id="c-library">
     <div class="p2-wrap">
-      <p class="p2-num"><span>04</span>The library</p>
+      <p class="p2-num">The library</p>
       <h2 class="p2-h">Approachable and encouraging</h2>
       <div class="p2-brand">
         <div class="pb-panel pb-logo cv-logo-panel"><p class="pb-k">Encouraging</p>
@@ -1380,7 +1465,7 @@
 
   <section class="p2-ch p2-white" id="c-design">
     <div class="p2-wrap">
-      <p class="p2-num"><span>05</span>Design</p>
+      <p class="p2-num">Design</p>
       <h2 class="p2-h">One moment, four screens</h2>
       <div class="p2-text"><p>This app accounts for cash tips in addition to a scheduled digital payment. Since tips are in cash, Anne is not able to see how they are affecting her goal or progress but tips page lets her change that. She can log the tips she makes and when she is ready to deposit them, she can drop them off at the atm and Corvid Capital will then update the amount added towards her goal. The mascot also appears on this page telling her about her tips for the week and there is also a bar chart showing her a tip breakdown for each week as well as a tip estimate so she can see how the holidays might affect her tips.</p></div>
       <div class="p2-final"><button type="button" class="p2-zoom " data-zoom="cvfinal" aria-label="Enlarge: Corvid Capital final design"><img src="assets/corvid-final-design.png" alt="Corvid Capital final design" loading="lazy"></button></div>
@@ -1389,7 +1474,7 @@
 
   <section class="p2-ch" id="c-states">
     <div class="p2-wrap">
-      <p class="p2-num"><span>06</span>States &amp; Claude</p>
+      <p class="p2-num">States &amp; Claude</p>
       <h2 class="p2-h">The states</h2>
       <div class="p2-text"><p>Every screen had to ship with its states. These are the ones each screen was required to have.</p></div>
       <div class="cv-req"><div><span>01</span><h4>The dashboard</h4><p>You log in. Accounts, balances, where the goal stands.</p><ul><li>default</li><li>a good month</li><li>a bad month</li><li>first login, nothing in it yet</li></ul></div><div><span>02</span><h4>The accounts</h4><p>The money in detail. This is the dense one.</p><ul><li>default</li><li>loading</li><li>an account that failed to sync</li><li>a single account</li><li>many accounts</li></ul></div><div><span>03</span><h4>The goal</h4><p>Target, deadline, how close. The one chart lives here.</p><ul><li>default</li><li>zero progress</li><li>on track</li><li>behind</li><li>goal met</li></ul></div><div><span>04</span><h4>The move</h4><p>The form. Transfer, contribution, change the plan.</p><ul><li>empty</li><li>partially filled</li><li>validation error</li><li>a save that fails</li><li>destructive confirm</li></ul></div></div>
@@ -1419,7 +1504,7 @@
 
   <section class="p2-ch p2-end" id="c-outcome">
     <div class="p2-wrap">
-      <p class="p2-num"><span>07</span>Outcome</p>
+      <p class="p2-num">Outcome</p>
       <div class="p2-two">
         <div><h2 class="p2-h">How I would know, and what I would change</h2><p>I would have people who earn cash tips test the app to see if it is a realistic way to track their cash flow. Next, I would like to experiment with more advanced payment breakdowns and graphs, so the user gets an even better idea of where their money is going and how it is being divided up toward their goal.</p></div>
         <div><h2 class="p2-h">Looking back</h2><p>This project taught me how much detail has to go into financial apps. You are not only tracking what the user is spending now, but also their past and future spending habits.</p></div>
@@ -1428,7 +1513,7 @@
     </div>
   </section>
 
-  <div class="cs-nav"><a href="#prosody">← Prosody</a><a href="#case-studies">All case studies →</a></div>
+  <div class="cs-nav"><a href="#prosody">← Prosody</a><button type="button" class="to-top">↑ Back to top</button><a href="#case-studies">All case studies →</a></div>
 </article>
 
 
@@ -1512,7 +1597,9 @@
   <button class="x" type="button" aria-label="Close">✕</button>
   <button class="prev" type="button" aria-label="Previous photo">‹</button>
   <button class="next" type="button" aria-label="Next photo">›</button>
+  <div class="lb-cap" aria-live="polite"></div>
   <div class="count" aria-live="polite"></div>
+  <button class="lb-restart" type="button">↺ Back to start</button>
 </div>
 
 <script>if (location.protocol === 'file:' || /[?&]drafts\b/.test(location.search)) document.documentElement.classList.add('drafts');</script>
@@ -1582,11 +1669,24 @@
   }
   const metaRow = facts => facts.length ? `<dl class="p2-meta hz-meta" style="--n:${Math.min(facts.length, 5)}">${facts.map(f =>
     `<div><dt>${esc(f[0])}</dt><dd>${f[1].split(/\s{2,}/).map(esc).join('<br>')}${f[2] ? `<br><small>${esc(f[2])}</small>` : ''}</dd></div>`).join('')}</dl>` : '';
+  const linkify = t => esc(t).replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
   const descHTML = d => d ? d.split(/\n\n+/).map(t => `<p class="desc">${esc(t)}</p>`).join('') : '';
   function writeup(p, withText = true) {
     const sec = SECTION[p.section];
     const body = withText ? (p.meta || p.desc ? descHTML(p.desc) : '<p class="desc soon-note">Write-up coming soon.</p>') : '';
-    return `${withText ? metaHTML(p.meta) : ''}<div class="writeup${withText ? ' centered' : ''}">${body}<a class="back" href="#${sec.route}">← Back to ${esc(sec.name)}</a></div>`;
+    let sk = '';
+    if (p.bookPhotos) { const k = p.bookPhotos; groups.book = k.images;
+      sk += `<section class="book-photos"><h2 class="sec-h">${esc(k.title)}</h2>${k.text ? `<p class="sk-text">${esc(k.text)}</p>` : ''}
+        <div class="gallery"><div class="photos" tabindex="0" aria-label="Printed guide photos (scrolls sideways)">${k.images.map((h, i) =>
+          `<button type="button" class="photo" data-group="book" data-i="${i}" aria-label="Enlarge printed guide photo ${i + 1}">${img(h, '', i > 1)}</button>`).join('')}</div>
+        <div class="row-ctrls"><span class="hint">Scroll for more photos →</span>
+          <button type="button" data-dir="-1" aria-label="Scroll photos left">‹</button>
+          <button type="button" data-dir="1" aria-label="Scroll photos right">›</button></div></div></section>`; }
+    if (p.sketches) { const k = p.sketches; groups.sk = k.images;
+      sk += `<section class="sketches"><h2 class="sec-h">${esc(k.title)}</h2>${k.text ? `<p class="sk-text">${esc(k.text)}</p>` : ''}
+        <div class="sk-stack">${k.images.map((h, i) => `<button type="button" class="sk-${i ? 'side' : 'main'}" data-group="sk" data-i="${i}" aria-label="Enlarge sketch ${i + 1}">${img(h)}</button>`).join('')}</div>
+        <p class="click-note">Click a page to view it larger.</p></section>`; }
+    return `${withText ? metaHTML(p.meta) : ''}${sk}<div class="writeup${withText ? ' centered' : ''}">${body}<div class="end-nav"><a class="back" href="#${sec.route}">← Back to ${esc(sec.name)}</a>${['haritz', 'miller-high-life'].includes(p.slug) ? '<button type="button" class="to-top">↑ Back to top</button>' : ''}</div></div>`;
   }
   function cells(list, group, cls = '') {
     const odd = list.length % 2 === 1 && list.length > 1;
@@ -1658,9 +1758,11 @@
   });
 
   const groups = {};   // lightbox photo sets for the current page
+  const groupCaps = {}; // optional notes shown under each photo when it is enlarged
   function renderProject(p) {
     const sec = SECTION[p.section];
     for (const k in groups) delete groups[k];
+    for (const k in groupCaps) delete groupCaps[k];
     let body = '';
     if (p.layout === 'row') {
       groups.row = p.photos.map(s => s.split(':')[0]);
@@ -1705,15 +1807,20 @@
       // Character set tabs: one category at a time, Uppercase first (the zine pages above show everything together)
       const tabs = [...p.glyphs.map(g => ({ name: g[0] })), { name: 'Ligatures' }];
       // Sideways photo row, same look and controls as the other project pages
-      const row = (list, g, label) => {
+      const row = (list, g, label, notes) => {
         if (!list || !list.length) return '';
         const real = list.filter(Boolean); groups[g] = real;   // "" = empty spot saved for a photo to be added later
         let n = 0;
         // one or two photos: no sideways scrolling, shown whole and still
-        if (real.length <= 2) return `<div class="gallery"><div class="photos still">${real.map((h, i) =>
-          `<button type="button" class="photo" data-group="${g}" data-i="${i}" aria-label="Enlarge ${esc(label)} photo ${i + 1}">${img(h, '', true)}</button>`).join('')}</div></div>`;
-        return `<div class="gallery"><div class="photos" tabindex="0" aria-label="${esc(label)} photos (scrolls sideways)">${list.map(h => h
-          ? `<button type="button" class="photo" data-group="${g}" data-i="${n}" aria-label="Enlarge ${esc(label)} photo ${++n}">${img(h, '', n > 3)}</button>`
+        if (real.length <= 2) { let k = 0;   // items share one height and together fill the text width
+          const ar = h => h && IMG[h] ? IMG[h][1] / IMG[h][2] : 2 / 3;
+          const fit = h => `style="flex:${ar(h).toFixed(4)} 1 0;aspect-ratio:${ar(h).toFixed(4)}"`;
+          return `<div class="gallery"><div class="photos still${list.length > 1 ? ' fill' : ''}">${list.map(h => h
+          ? `<button type="button" class="photo" ${list.length > 1 ? fit(h) : ''} data-group="${g}" data-i="${k}" aria-label="Enlarge ${esc(label)} photo ${++k}">${img(h, '', true)}</button>`
+          : `<div class="photo hz-blank" ${fit(h)} aria-hidden="true"></div>`).join('')}</div></div>`; }
+        if (notes) groupCaps[g] = notes.map(t => t ? `${t.title ? `<b>${esc(t.title)}</b>` : ''}${t.text ? `<span>${linkify(t.text)}</span>` : ''}${(t.small || []).map(x => `<small>${linkify(x)}</small>`).join('')}` : '');
+        return `<div class="gallery"><div class="photos${notes ? ' noted' : ''}" tabindex="0" aria-label="${esc(label)} photos (scrolls sideways)">${list.map(h => h
+          ? `<button type="button" class="photo" data-group="${g}" data-i="${n}" aria-label="Enlarge ${esc(label)} photo ${++n}${notes ? ' and read its note' : ''}">${img(h, '', n > 3)}</button>`
           : `<div class="photo hz-blank" aria-hidden="true"></div>`).join('')}</div>
           <div class="row-ctrls"><span class="hint">Scroll for more photos →</span>
             <button type="button" data-dir="-1" aria-label="Scroll photos left">‹</button>
@@ -1727,12 +1834,24 @@
           ? `<button type="button" class="zp" data-group="zine" data-i="${i}" aria-label="Enlarge exhibition photo">${img(h, 'Haritz letterpress prints hung at the exhibition')}</button>`
           : `<button type="button" class="zp" data-group="zine" data-i="${i}" aria-label="Enlarge zine page ${i === 0 ? '03' : '05'}">${img(h, 'Haritz zine page')}</button>`).join('')}</div>
           <p class="click-note">${p.zineMiddle ? 'Pages from the Haritz zine, with our letterpress prints at the exhibition in the middle.' : 'Pages from the Haritz zine.'} Click a ${p.zineMiddle ? 'photo' : 'page'} to view it larger.</p>` : ''}
+        ${p.why ? `<h2 class="sec-h">Why a Basque-Inspired Typeface</h2><div class="hz-why">${p.why.map(t => `<p class="hz-text">${linkify(t)}</p>`).join('')}</div>` : ''}
         <h2 class="sec-h">The Character Set</h2>
+        ${p.glyphNote ? `<p class="hz-text hz-glyphs">${esc(p.glyphNote)}</p>` : ''}
         ${tabbed('gl', tabs, i => glyphPanel(p, i))}
+        ${p.testerWords ? `<div class="hz-tester" data-words="${esc(JSON.stringify(p.testerWords))}">
+          <h3 class="hz-sub">Try it yourself</h3>
+          <div class="tt-box">
+            <textarea class="tt-input f-haritz" rows="1" maxlength="60" spellcheck="false" autocomplete="off" aria-label="Type here to try the Haritz typeface"></textarea>
+            <div class="tt-demo f-haritz" aria-hidden="true"><span class="tt-line"><span class="tt-word"></span><span class="tt-caret"></span></span><small class="tt-gloss"></small></div>
+          </div>
+          <div class="tt-tools"><label>Size <input type="range" class="tt-size" min="32" max="160" value="96" aria-label="Text size"></label>
+            <button type="button" class="tt-clear">Clear</button></div>
+        </div>` : ''}
         <h2 class="sec-h">Characteristics</h2>
         <p class="hz-text" style="margin-bottom:56px">${esc(p.text.Characteristics)}</p>
-        <div class="hz-traits"><div><h3 class="hz-sub">Design Choices</h3><ol>${p.traits.map(t => `<li>${esc(t)}</li>`).join('')}</ol></div>
-          ${p.italicText ? `<div><h3 class="hz-sub">An Italic</h3><p class="hz-text">${esc(p.italicText)}</p></div>` : ''}</div>
+        <div class="hz-traits">${p.italicText ? `<div><h3 class="hz-sub">An Italic</h3><p class="hz-text">${esc(p.italicText)}</p></div>` : ''}
+          ${p.displayText ? `<div><h3 class="hz-sub">A Display Typeface</h3><p class="hz-text">${esc(p.displayText)}</p></div>` : ''}</div>
+        <p class="hz-text hz-chars"><b>Design choices:</b> ${p.traits.map(esc).join(', ')}</p>
         ${p.posterImg ? (() => {
           // columns sized by aspect ratio so both images share one height: tops and bottoms line up
           const ar = k => IMG[k] ? IMG[k][1] / IMG[k][2] : 1, imgs = [p.posterImg, p.earlyImg].filter(Boolean);
@@ -1742,31 +1861,93 @@
         })() : ''}
         ${p.status ? `<p class="hz-status">${esc(p.status)}</p>` : ''}
         ${p.facts ? metaRow(p.facts) : ''}
+        ${p.role ? `<p class="hz-role"><b>My role:</b> ${esc(p.role)}</p>` : ''}
         ${p.meta || p.desc ? `<div class="writeup centered" style="margin-top:40px">${metaHTML(p.meta)}${descHTML(p.desc)}</div>` : ''}
         ${p.inspiration ? `<h2 class="sec-h">Inspiration</h2>
-          <div class="hz-block">${p.inspiration.map(t => `<p>${esc(t)}</p>`).join('')}${row(p.inspirationPhotos, 'insp', 'Inspiration')}</div>` : ''}
+          <div class="hz-block">${p.inspiration.map(t => `<p>${esc(t)}</p>`).join('')}${row(p.inspirationPhotos, 'insp', 'Inspiration', p.inspirationNotes)}${p.inspirationNotes ? '<p class="click-note hz-swnote">Click a photo to see it larger with its story and source.</p>' : ''}</div>` : ''}
         ${p.interviews ? `<h2 class="sec-h">Interviews</h2>
           <div class="hz-quotes">${p.interviews.map(q => `<figure class="hz-quote"><blockquote>“${esc(q.quote)}”</blockquote>
             <figcaption><b>${esc(q.name)}</b>${q.about ? `<span>${esc(q.about)}</span>` : ''}</figcaption></figure>`).join('')}</div>` : ''}
         ${p.process ? `<h2 class="sec-h">Process</h2>${p.processIntro ? `<p class="hz-text">${esc(p.processIntro)}</p>` : ''}
-          ${p.process.map((st, i) => `<div class="hz-block"><h3>${esc(st.name)}</h3>${st.text ? `<p>${esc(st.text)}</p>` : ''}
-            ${row(st.photos, 'st' + i, st.name)}</div>`).join('')}` : ''}
-        ${p.feedback ? `<h2 class="sec-h">User Testing</h2>${p.feedbackIntro ? `<p class="hz-text">${esc(p.feedbackIntro)}</p>` : ''}
-          <div class="hz-fb">${p.feedback.map(f => `<h3>${esc(f.q)}</h3><div class="hz-quotes">${f.a.map(([n, t]) =>
-            `<figure class="hz-quote"><p>${esc(t)}</p><figcaption><b>${esc(n)}</b></figcaption></figure>`).join('')}</div>`).join('')}</div>
-          ${p.feedbackTakeaway ? `<p class="hz-text" style="margin-top:22px">${esc(p.feedbackTakeaway)}</p>` : ''}` : ''}
-        ${p.thanks ? `<div class="hz-thanks"><h3 class="hz-sub">Acknowledgments</h3><p class="hz-text">${esc(p.thanks)}</p></div>` : ''}` + writeup(p, false);
+          ${p.process.map((st, i) => st.testing ? (p.feedback ? `<div class="hz-block hz-testing"><h3>${esc(st.name)}</h3>${p.feedbackIntro ? `<p>${esc(p.feedbackIntro)}</p>` : ''}
+            <dl class="hz-fb">${p.feedback.map(f => `<div class="fb-q"><dt>${esc(f.q)}</dt>${f.a.map(([n, t]) => `<dd><b>${esc(n)}:</b> ${esc(t)}</dd>`).join('')}</div>`).join('')}</dl>
+            ${p.feedbackTakeaway ? `<p class="fb-take">${esc(p.feedbackTakeaway)}</p>` : ''}</div>` : '') : `<div class="hz-block"><h3>${esc(st.name)}</h3>${st.text ? `<p>${esc(st.text)}</p>` : ''}
+            ${st.letters ? `<div class="hz-evo" data-evo>${st.letters.intro ? `<p class="evo-intro">${esc(st.letters.intro)}</p>` : ''}
+              <div class="evo-grid">${st.letters.list.map(([ch, ims]) => `<figure class="evo-card"><div class="evo-stage">${ims.map((u, k) =>
+                `<img src="${u}" alt="${esc(st.letters.labels[k])} version of ${esc(ch)}"${k ? '' : ' class="on"'}>`).join('')}<i class="g-cap"></i><i class="g-x"></i><i class="g-base"></i></div>
+                <figcaption>${esc(ch)}</figcaption></figure>`).join('')}</div>
+              <div class="evo-steps" role="group" aria-label="Show a version">${st.letters.labels.map((l, k) => `<button type="button" data-k="${k}" aria-pressed="${!k}">${esc(l)}</button>`).join('')}</div></div>` : ''}
+            ${st.swatches ? `<div class="hz-swatches" aria-label="Pantone colors we hand mixed">${st.swatches.map(([n, c, mix]) =>
+              `<button type="button" class="pms" aria-expanded="false" aria-label="PANTONE ${esc(n)}: show the ink mixing formula"><span class="pms-chip" style="background:${c}">
+                <span class="pms-mix">${mix && mix.length ? `<b>Mixing formula</b>${mix.map(([ink, amt]) => `<span class="pms-row"><span>${esc(ink).replace(/^PANTONE /, '<i class="pms-brand">PANTONE </i>')}</span><span>${esc(amt)}</span></span>`).join('')}`
+                  : '<b>Mixing formula</b><span class="pms-row">Coming soon</span>'}</span></span>
+                <span class="pms-name"><b>PANTONE®</b><span>${esc(n)}</span></span></button>`).join('')}</div>
+              <p class="click-note hz-swnote">The ink colors we hand mixed. Click a color to see how it was mixed. Colors on screen are close approximations.</p>` : ''}
+            ${row(st.photos, 'st' + i, st.name, st.photoNote ? st.photos.map(() => ({ text: st.photoNote })) : undefined)}</div>`).join('')}` : ''}
+        ${p.thanks ? `<div class="hz-thanks"><h3 class="hz-sub">Acknowledgments</h3><p class="hz-text">${esc(p.thanks)}</p></div>` : ''}
+        ${p.endImg !== undefined ? (p.endImg ? `<button type="button" class="hz-end" data-group="end" data-i="0" aria-label="Enlarge photo of our team at the Haritz exhibition">${img(p.endImg, 'Our team in front of the Haritz exhibition wall', true)}</button>` : '<div class="hz-end hz-ph">Closing image coming soon</div>') : ''}` + writeup(p, false);
     }
     const page = $('#page-project');
     page.innerHTML = `<div class="title-band${p.specimen ? ' hz-title' : ''}"><p class="kicker"><a href="#${sec.route}">${esc(sec.name)}</a></p><h1 class="display${p.specimen ? ' f-haritz' : ''}" style="color:${p.specimen ? 'var(--hz-green)' : 'var(--ink)'}"${p.specimen ? ` aria-label="${esc(p.title)}"` : ''}>${esc(p.specimen || p.title)}</h1>${p.tagline ? `<p class="hz-tag f-haritz">${esc(p.tagline)}</p>` : ''}</div><div class="band">${body}</div>`;
     document.title = p.title + ' — GJ Portfolio';
     wireRow(page);
     if (p.layout === 'typeface') centerAllGlyphs();
+    page.querySelectorAll('.hz-tester').forEach(mountTester);
+    if (p.endImg) groups.end = [p.endImg];
+    page.querySelectorAll('[data-evo]').forEach(mountEvo);
     const gss = $('#guide-ss', page);
     if (gss) mountSS(gss, { kind: 'spread', label: p.title + ' spreads', list:
       [[IMG[p.cover][0], 'Cover']].concat(...p.chapters.map(([name, list]) => list.map((h, k) => [IMG[h][0], list.length > 1 ? `${name} · ${k + 1} of ${list.length}` : name]))) });
   }
 
+  // Letter revisions: every letter fades through its versions together; the buttons jump to one version and pause it
+  function mountEvo(root) {
+    const btns = [...root.querySelectorAll('.evo-steps button')], n = btns.length;
+    let k = 0, held = false, picked = false;
+    const set = j => { k = (j + n) % n;
+      root.querySelectorAll('.evo-stage').forEach(st => [...st.querySelectorAll('img')].forEach((im, i) => im.classList.toggle('on', i === k)));
+      btns.forEach((b, i) => b.setAttribute('aria-pressed', String(i === k))); };
+    btns.forEach(b => b.addEventListener('click', () => { picked = true; set(+b.dataset.k); }));
+    root.addEventListener('mouseenter', () => held = true); root.addEventListener('mouseleave', () => held = false);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const t = setInterval(() => {
+      if (!root.isConnected) return clearInterval(t);
+      if (!held && !picked && !document.hidden) set(k + 1);
+    }, 2400);
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.pms'); if (!b) return;
+    b.setAttribute('aria-expanded', String(b.getAttribute('aria-expanded') !== 'true'));
+  });
+  document.addEventListener('click', e => {
+    if (!e.target.closest('.to-top')) return;
+    window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    const h = document.querySelector('header a, .site-header a, a[href="#home"]'); if (h) h.focus({ preventScroll: true });
+  });
+  function mountTester(root) {
+    const words = JSON.parse(root.dataset.words).flatMap(([eu, en]) => [[en, 'English'], [eu, 'Basque']]), input = $('.tt-input', root), demo = $('.tt-demo', root);
+    const word = $('.tt-word', demo), gloss = $('.tt-gloss', demo), size = $('.tt-size', root);
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let i = 0, timer = null;
+    const show = () => { const [w, lang] = words[i % words.length]; word.textContent = w; gloss.textContent = lang; };
+    const idle = () => !input.value && document.activeElement !== input;
+    const sync = () => { const on = idle(); demo.classList.toggle('off', !on); root.classList.toggle('typing', !on);
+      input.style.height = 'auto'; input.style.height = input.scrollHeight + 'px'; };
+    const tick = () => {
+      if (!root.isConnected) { clearInterval(timer); return; }
+      if (!idle() || still) return;
+      demo.classList.add('fade');
+      setTimeout(() => { i++; show(); demo.classList.remove('fade'); }, 500);
+    };
+    if (matchMedia('(max-width: 600px)').matches) size.value = 56;
+    const setSize = () => root.style.setProperty('--tt', size.value + 'px');
+    show(); setSize(); sync();
+    timer = setInterval(tick, 3000);
+    input.addEventListener('input', sync); input.addEventListener('focus', sync); input.addEventListener('blur', sync);
+    demo.addEventListener('click', () => input.focus());
+    size.addEventListener('input', () => { setSize(); sync(); });
+    $('.tt-clear', root).addEventListener('click', () => { input.value = ''; input.focus(); sync(); });
+  }
   function wireRow(page) {
     page.querySelectorAll('.gallery').forEach(wireOne);
   }
@@ -1784,7 +1965,14 @@
     window.addEventListener('resize', update);
     row.querySelectorAll('img').forEach(i => i.addEventListener('load', update));
     ctrls.querySelectorAll('button').forEach(b => b.addEventListener('click', () => row.scrollBy({ left: row.clientWidth * 0.8 * +b.dataset.dir, behavior: 'smooth' })));
-    update();
+    // at the end of the row: jump straight back to the first photo
+    const rs = document.createElement('button');
+    rs.type = 'button'; rs.className = 'row-restart'; rs.textContent = '↺ Back to start';
+    ctrls.insertBefore(rs, prev);
+    rs.addEventListener('click', () => row.scrollTo({ left: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
+    const upd2 = () => rs.classList.toggle('on', row.scrollWidth > row.clientWidth + 4 && next.disabled);
+    row.addEventListener('scroll', upd2, { passive: true }); window.addEventListener('resize', upd2);
+    update(); upd2();
   }
 
   // Tabs (event delegation so re-rendered panels keep working)
@@ -1814,22 +2002,25 @@
 
   // ---------- Lightbox ----------
   const lb = $('#lightbox'), lbImg = $('img', lb), lbCount = $('.count', lb);
-  let lbSet = [], lbI = 0, lastFocus = null;
+  let lbSet = [], lbI = 0, lastFocus = null, lbCaps = null;
   function lbShow(i) {
     lbI = (i + lbSet.length) % lbSet.length;
     lbImg.src = src(lbSet[lbI]);
+    const cap = lbCaps && lbCaps[lbI]; $('.lb-cap', lb).innerHTML = cap || ''; lb.classList.toggle('has-cap', !!cap);
     lbCount.textContent = lbSet.length > 1 ? `${lbI + 1} / ${lbSet.length}` : '';
     $('.prev', lb).hidden = $('.next', lb).hidden = lbSet.length < 2;
+    $('.lb-restart', lb).classList.toggle('on', lbSet.length > 2 && lbI === lbSet.length - 1);
   }
-  function lbOpen(set, i) { lastFocus = document.activeElement; lbSet = set; lb.classList.add('open'); document.body.style.overflow = 'hidden'; lbShow(i); $('.x', lb).focus(); }
+  function lbOpen(set, i, caps) { lastFocus = document.activeElement; lbSet = set; lbCaps = caps || null; lb.classList.add('open'); document.body.style.overflow = 'hidden'; lbShow(i); $('.x', lb).focus(); }
   function lbClose() { lb.classList.remove('open'); document.body.style.overflow = ''; lbImg.removeAttribute('src'); if (lastFocus) lastFocus.focus(); }
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-group]'); if (!b || !groups[b.dataset.group]) return;
-    lbOpen(groups[b.dataset.group], +b.dataset.i);
+    lbOpen(groups[b.dataset.group], +b.dataset.i, groupCaps[b.dataset.group]);
   });
   $('.x', lb).addEventListener('click', lbClose);
   $('.prev', lb).addEventListener('click', () => lbShow(lbI - 1));
   $('.next', lb).addEventListener('click', () => lbShow(lbI + 1));
+  $('.lb-restart', lb).addEventListener('click', () => lbShow(0));
 
   // ---------- Case study v2: click any image to enlarge, chapter bar, wiring lines ----------
   // data-zoom="pscreens" + data-n opens the full set of 31 Prosody screens; any other data-zoom value opens the images that share it on the page
@@ -2079,10 +2270,12 @@
         <p class="ss-cap"><span class="n">Haritz · Exhibition</span><a href="#haritz">See the project →</a></p>
         <button type="button" class="pause" aria-label="Pause slideshow">❚❚</button>
         <button type="button" class="next" aria-label="Next photo">›</button></div>
-      <div class="ss-dots">${list.map((s, k) => `<button type="button" aria-label="Show photo ${k + 1}" data-k="${k}"></button>`).join('')}</div>`;
+      <div class="ss-dots">${list.map((s, k) => `<button type="button" aria-label="Show photo ${k + 1}" data-k="${k}"></button>`).join('')}</div>
+      <button type="button" class="ss-restart">↺ Back to start</button>`;
     const ims = [...root.querySelectorAll('.hs-stage img')], dots = [...root.querySelectorAll('.ss-dots button')], pb = $('.pause', root);
     let i = 0, timer = null, paused = still, held = false;
-    const go = k => { i = (k + list.length) % list.length; ims.forEach((m, n) => m.classList.toggle('on', n === i)); dots.forEach((b, n) => b.setAttribute('aria-current', String(n === i))); };
+    const go = k => { i = (k + list.length) % list.length; ims.forEach((m, n) => m.classList.toggle('on', n === i)); dots.forEach((b, n) => b.setAttribute('aria-current', String(n === i))); $('.ss-restart', root).classList.toggle('on', i === list.length - 1); };
+    $('.ss-restart', root).addEventListener('click', () => { go(0); tick(); });
     const tick = () => { clearInterval(timer); timer = (!paused && !held) ? setInterval(() => go(i + 1), 5000) : null; };
     const setPaused = v => { paused = v; pb.textContent = v ? '▶' : '❚❚'; pb.setAttribute('aria-label', v ? 'Play slideshow' : 'Pause slideshow'); tick(); };
     $('.prev', root).addEventListener('click', () => { go(i - 1); tick(); });
@@ -2107,6 +2300,7 @@
       <div class="ss-bar"><button type="button" class="prev" aria-label="Previous screen">‹</button>
       <p class="ss-cap" aria-live="polite"></p>
       <button type="button" class="next" aria-label="Next screen">›</button></div>
+      <button type="button" class="ss-restart">↺ Back to start</button>
       ${d.list[0][2] ? '<p class="ss-desc" aria-live="polite"></p>' : ''}
       ${d.dots ? `<div class="ss-dots">${d.list.map((s, k) => `<button type="button" aria-label="Show ${esc(s[1])}" data-k="${k}"></button>`).join('')}</div>` : ''}
       ${d.kind === 'phone' ? '<p class="ss-hint">Taller screens scroll inside the phone.</p>' : ''}`;
@@ -2118,10 +2312,12 @@
       const ds = $('.ss-desc', root); if (ds) ds.textContent = d.list[i][2] || '';
       frame.scrollTop = 0;
       root.querySelectorAll('.ss-dots button').forEach((b, k2) => b.setAttribute('aria-current', String(k2 === i)));
+      $('.ss-restart', root).classList.toggle('on', i === d.list.length - 1);
       const nx = new Image(); nx.src = d.list[(i + 1) % d.list.length][0]; // preload the next one
     };
     $('.prev', root).addEventListener('click', () => go(i - 1));
     $('.next', root).addEventListener('click', () => go(i + 1));
+    $('.ss-restart', root).addEventListener('click', () => go(0));
     root.querySelectorAll('.ss-dots button').forEach(b => b.addEventListener('click', () => go(+b.dataset.k)));
     frame.addEventListener('click', () => go(i + 1));
     frame.style.cursor = 'pointer';
